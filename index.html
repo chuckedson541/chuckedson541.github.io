@@ -47,6 +47,11 @@ nav a:hover{color:var(--ink)}
 /* hero */
 .hero{padding-block:56px 40px;display:grid;gap:26px}
 .hero-img{display:block;width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.hero{padding-top:28px}
+.hero-media{position:relative}
+.hero-media video{background:var(--panel)}
+.hero-pp{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(18,24,21,.6);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;cursor:pointer}
+.hero-pp:hover{background:rgba(18,24,21,.8)}
 .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
 .spec{padding:14px 14px 14px 0;display:grid;gap:4px;min-width:0}
 .spec b{font-family:var(--mono);font-weight:500;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -162,10 +167,13 @@ svg.shop{display:block;width:100%;min-width:440px;height:auto}
 </div></nav>
 
 <header class="wrap hero" id="top">
+  <div class="hero-media">
+    <video class="hero-img" id="heroVid" muted loop playsinline preload="auto" poster="img/hero-closed.jpg" aria-label="Animation, looping: the truck drives into a forest clearing closed, the side deck folds down, the roof tiers slide out, the rear door drops, the platforms, railings, shade sails and stair go in, then it is shown four ways: a bar for a wedding, a live music stage, a theatre stage, and a town hall or political event. Then it all packs back up and the truck drives off."><source src="media/hero-open-close.mp4" type="video/mp4"></video>
+    <button class="hero-pp" id="heroPP" type="button" aria-pressed="false">Pause</button>
+  </div>
   <p class="eyebrow">A community build · Eugene, Oregon</p>
   <h1>A box truck that opens into a deck and bar</h1>
   <p class="lede">The goal is a used box truck that becomes a mobile bar with a railed deck for a crowd, packs everything inside for travel, and sets up with a small crew. The films and model show one concept. Materials, mechanisms and methods are open.</p>
-  <img class="hero-img" src="img/hero.jpg" alt="Concept render of the truck open in a forest clearing, with a railed deck, a roof over the side deck, a shade sail over the rear deck and a stair.">
 </header>
 
 <section id="goals"><div class="wrap">
@@ -362,6 +370,17 @@ svg.shop{display:block;width:100%;min-width:440px;height:auto}
   <span>Concept renders and models, November 2026. Not engineered or built.</span>
 </div></footer>
 
+<script>
+(function(){
+  var v=document.getElementById('heroVid'), b=document.getElementById('heroPP'); if(!v||!b) return;
+  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  function show(){ var playing=!v.paused; b.textContent=playing?'Pause':'Play'; b.setAttribute('aria-pressed',playing?'false':'true'); }
+  if(reduce){ v.poster='img/hero-open.jpg'; }
+  else { var p=v.play(); if(p&&p.catch) p.catch(function(){ show(); }); }
+  b.addEventListener('click',function(){ if(v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause(); });
+  v.addEventListener('play',show); v.addEventListener('pause',show); show();
+})();
+</script>
 <script>
 (function(){
   var tabs=document.querySelectorAll('.simtabs button'), f=document.getElementById('sim'), full=document.getElementById('simfull');

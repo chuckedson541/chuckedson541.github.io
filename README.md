@@ -1,6 +1,6 @@
-# Bar Truck Build
+# Bar Truck Concept
 
-A used 26 ft box truck that opens into a railed deck and bar. Concept films, an interactive 3D model and the build goals, for makers who want to help.
+A used 26 ft box truck that opens into a railed deck and bar. A concept film, an interactive 3D model and the build goals, for makers who want to help.
 
 Live site: https://chuckedson541.github.io/
 

@@ -91,13 +91,8 @@ dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-
   </div>
 
   <div class="build">
-    <span class="lbl" id="buildLbl">Build option</span>
-    <div class="seg" role="group" aria-labelledby="buildLbl">
-      <button data-build="A" aria-pressed="true">A: Light</button>
-      <button data-build="B" aria-pressed="false">B: Western</button>
-      <button data-build="C" aria-pressed="false">C: Western inset</button>
-    </div>
-    <span class="what" id="buildWhat">Aluminum honeycomb floor panels everywhere: the lightest build.</span>
+    <span class="lbl">Floors</span>
+    <span class="what" id="buildWhat">Western inset: 5/4 cedar set flush inside 2.5 in aluminum edge frames where guests walk.</span>
   </div>
 
   <div class="grid">
@@ -124,14 +119,14 @@ dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-
         <dt>Rear deck</dt><dd>15′ × 21′ 10″ + 3′ × 14′ strip</dd>
         <dt>Total deck</dt><dd>≈ 670 sq ft</dd>
       </dl>
-      <p class="note">Each tier steps about 5 in lower so rain runs outward. Outer leaf surface: honeycomb panel with a non-slip top, in all three build options.</p>
+      <p class="note">Each tier steps about 5 in lower so rain runs outward. Outer leaf surface: honeycomb panel with a non-slip top (it faces out on the road).</p>
     </section>
     <section class="card">
       <h2>Key</h2>
       <ul class="legend">
         <li><span class="sw" style="background:#b9c0c6"></span>6061 aluminum frame and header</li>
-        <li><span class="sw" id="floorSw" style="background:#c3c9cd"></span><span id="floorKey">Floors guests walk on (inner leaf, rear door, platforms): aluminum honeycomb panels</span></li>
-        <li><span class="sw" style="background:#aab1b6"></span>Outer leaf: honeycomb panel, non-slip top (all options)</li>
+        <li><span class="sw" id="floorSw" style="background:#b97a4c"></span><span id="floorKey">Floors guests walk on (inner leaf, rear door, platforms): 5/4 cedar set flush in 2.5 in aluminum edge frames</span></li>
+        <li><span class="sw" style="background:#aab1b6"></span>Outer leaf: honeycomb panel, non-slip top</li>
         <li><span class="sw" style="background:var(--accent)"></span>Lift cables (removable)</li>
         <li><span class="sw" style="background:#3b4146"></span>Legs and wheeled swivel jacks</li>
         <li><span class="sw" style="background:#b9c0c6"></span>Removable cable rail panels (1/8 in stainless at 3 in), 10 in cedar drink rail; cedar stair handrails; stairs with honeycomb treads</li>
@@ -215,7 +210,7 @@ function deckMat(kind,u,v){const k=kind+u.toFixed(2)+'x'+v.toFixed(2);
     deckMatCache[k]=M(0xffffff,kind==='A'?{map:t,metalness:.3,roughness:.6}:{map:t,roughness:.8});}
   return deckMatCache[k];}
 function walkSurf(m,u,v){deckSurfs.push([m,u,v]);m.material=deckMat(build,u,v);return m;}
-let build='A';
+let build='C';
 const legMat=M(0x3b4146,{roughness:.6,metalness:.3});
 const barTop=M(0x6e4a2c,{roughness:.6});
 // truck floor: wood-look vinyl plank, 6 in wide, running the length of the box (one tile = 4 x 4 ft)
@@ -638,16 +633,6 @@ const slider=$('open');
 slider.addEventListener('input',()=>{target=null;s=slider.value/1000;update(s);});
 $('btnOpen').addEventListener('click',()=>{target=1;});
 $('btnClose').addEventListener('click',()=>{target=0;});
-// build option switch: swaps the floors guests walk on; the outer leaf stays honeycomb in all three
-const BUILDS={A:['Aluminum honeycomb floor panels everywhere: the lightest build.','#c3c9cd','Floors guests walk on (inner leaf, rear door, platforms): aluminum honeycomb panels'],
-  B:['5/4 cedar planks where guests walk, for an old-saloon porch look. About 570 lb heavier than A.','#b97a4c','Floors guests walk on (inner leaf, rear door, platforms): 5/4 cedar planks'],
-  C:['The same cedar, set flush inside 2.5 in aluminum edge frames. About 770 lb heavier than A.','#b97a4c','Floors guests walk on: 5/4 cedar set flush in 2.5 in aluminum edge frames']};
-document.querySelectorAll('[data-build]').forEach(b=>b.addEventListener('click',()=>{
-  build=b.dataset.build;
-  document.querySelectorAll('[data-build]').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));
-  deckSurfs.forEach(([m,u,v])=>{m.material=deckMat(build,u,v);});
-  const [what,sw,key]=BUILDS[build];$('buildWhat').textContent=what;$('floorSw').style.background=sw;$('floorKey').textContent=key;
-}));
 const views={
   v34:[[-24,22,42],[5,4,7]],
   vEnd:[[-42,9,7],[3,5,7]],

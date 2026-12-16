@@ -166,11 +166,11 @@ tr.plan td{background:color-mix(in srgb, var(--good) 13%, transparent);font-weig
 
 /* ask */
 .ask{background:var(--forest);color:var(--on-forest)}
-.ask .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;padding-block:72px}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center;padding-block:72px}
+.ask .wrap>*{max-width:860px}
 .ask h2{font-size:clamp(32px,4.4vw,52px);margin:10px 0 16px}
 .ask .label{color:var(--rust-2)}
 .ask p{color:var(--on-forest-2)}
-.ask img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
 .email{font-weight:800;font-size:18px;color:var(--on-forest);user-select:all}
 .copy{font:700 13px var(--body);border:1.5px solid rgba(255,255,255,.3);background:transparent;color:var(--on-forest);padding:6px 12px;border-radius:6px;cursor:pointer}
@@ -587,7 +587,6 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
         <button class="copy" type="button" id="copybtn">Copy email</button>
       </div>
     </div>
-    <img src="../img/stair.jpg" alt="The stair and railed deck at the rear corner of the truck">
   </div>
 </section>
 </main>

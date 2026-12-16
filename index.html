@@ -85,6 +85,13 @@ section{padding-block:64px;border-top:1px solid var(--line)}
 .step h3::before{counter-increment:step;content:counter(step);font-family:var(--mono);font-size:14px;font-weight:500;color:var(--cedar-ink)}
 .step p{color:var(--muted);font-size:16px}
 
+/* shade images */
+.shades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.shades figure{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.shades img{width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+.shades figcaption{color:var(--muted);font-size:16px}
+.shades figcaption b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+
 /* systems */
 .systems{display:grid;gap:0;border-top:2px solid var(--ink)}
 .sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px 36px;padding-block:26px;border-bottom:1px solid var(--line)}
@@ -163,7 +170,7 @@ svg.shop{display:block;width:100%;min-width:440px;height:auto}
 
 <nav aria-label="Sections"><div class="wrap">
   <span class="mark">Bar Truck Concept</span>
-  <a href="#goals">Goals</a><a href="#targets">Targets</a><a href="#decisions">Open decisions</a><a href="#ideas">Ideas</a><a href="#model">3D model</a><a href="#files">Reference files</a>
+  <a href="#goals">Goals</a><a href="#targets">Targets</a><a href="#decisions">Open decisions</a><a href="#ideas">Ideas</a><a href="#shade">Shade</a><a href="#model">3D model</a><a href="#files">Reference files</a>
 </div></nav>
 
 <header class="wrap hero" id="top">
@@ -241,6 +248,18 @@ svg.shop{display:block;width:100%;min-width:440px;height:auto}
     <div class="prob"><span class="tag">Labor</span><h3>Setup time</h3><p>Rough estimate for a trained crew: about 20 man-hours to set up and tear down the full venue, and about 10 for a small venue.</p></div>
   </div>
 </div></section>
+<section id="shade"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Shade</p>
+    <h2>Shade sails over the rear deck</h2>
+    <p class="lede">Two tan fabric sails tie to the top of the rear door frame and four carbon-fiber posts. The solar roof covers the side deck and the sails cover the rear deck. They untie for teardown and ride in the truck.</p>
+  </div>
+  <div class="shades">
+    <figure><img src="img/shade.jpg" alt="The bar truck set up with two tan shade sails over the empty rear deck, seen from above" loading="lazy"><figcaption><b>Sails up</b>Both sails stretched over the rear deck, ready for guests.</figcaption></figure>
+    <figure><img src="img/shade-guests.jpg" alt="Guests standing on the rear deck under the tan shade sails, seen from the lawn by the rear stair" loading="lazy"><figcaption><b>Guests in the shade</b>From the lawn by the rear stair, with a crowd on the deck.</figcaption></figure>
+  </div>
+</div></section>
+
 <section id="model"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Explore in 3D</p>

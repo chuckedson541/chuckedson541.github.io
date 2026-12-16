@@ -103,6 +103,10 @@ section.band.alt{background:var(--paper-2)}
 .step img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:12px}
 .step h3{font-family:var(--body);font-weight:800;font-size:17px;margin-bottom:4px}
 .step p{color:var(--ink-2);font-size:15px}
+.step.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:22px}
+.step.wide img{aspect-ratio:16/9;margin-bottom:0;grid-row:1/-1;grid-column:1}
+.step.wide h3{grid-row:2;grid-column:2}.step.wide p{grid-row:3;grid-column:2}
+@media (max-width:760px){.step.wide{display:block}.step.wide img{margin-bottom:12px}}
 
 /* tables */
 .tbl{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:var(--paper)}
@@ -278,7 +282,8 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
       <div class="step"><img src="../img/roof.jpg" alt="Roof tiers sliding out"><h3>Roof slides out</h3><p>Three solar-panel tiers roll out from under the ceiling and drop their own legs; they charge the battery while they are out.</p></div>
       <div class="step"><img src="../img/platforms.jpg" alt="Rear deck platforms set level with the door"><h3>Rear deck built</h3><p>The rear door drops level and ten 4 × 8 platforms on six legs each complete a 15 ft L.</p></div>
       <div class="step"><img src="../img/ready.jpg" alt="Railings, stairs and shade-sail posts in place"><h3>Railings and stairs on</h3><p>Cable-rail panels with cedar drink rails drop into sockets all round, two folding stairs hook on, and the shade-sail posts stand up.</p></div>
-      <div class="step"><img src="../img/guests.jpg" alt="The finished deck with guests"><h3>Open for guests</h3><p>About 670 sq ft of railed deck for up to 136 people, with the bar inside the truck.</p></div>
+      <div class="step"><img src="../img/shade.jpg" alt="Two tan shade sails stretched over the rear deck"><h3>Shade sails up</h3><p>Two tan fabric sails tie to the top of the rear door frame and the four posts. The solar roof shades the side deck; the sails shade the rear deck.</p></div>
+      <div class="step wide"><img src="../img/shade-guests.jpg" alt="Guests on the rear deck under the shade sails, seen from the lawn by the rear stair"><h3>Open for guests</h3><p>About 670 sq ft of railed deck for up to 136 people, most of it in shade, with the bar inside the truck.</p></div>
     </div>
   </div>
 </section>
@@ -525,11 +530,11 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
       <p class="lede">Every file opens in Google Drive, where it can be viewed or downloaded. The pitch deck, summary, financials and this page all use the same figures.</p>
     </div>
     <div class="docs">
-      <a class="doc" href="../pitch/"><span class="kind">19 slides · PDF download</span><strong>Investor pitch deck</strong><span>Concept, the build, the founder, crowd capacity, market, pricing, scenarios, day-rate options, startup cost, vehicle options, risks, licensing, plan and the ask.</span><span class="go">Open deck</span></a>
+      <a class="doc" href="../pitch/"><span class="kind">20 slides · PDF download</span><strong>Investor pitch deck</strong><span>Concept, the build, the founder, crowd capacity, market, pricing, scenarios, day-rate options, startup cost, vehicle options, risks, licensing, plan and the ask.</span><span class="go">Open deck</span></a>
       <a class="doc" href="https://drive.google.com/file/d/1NvIsSDf1JNJsyoYwqKth3vWWEtXHrLVq/view" target="_blank" rel="noopener"><span class="kind">Excel · Google Drive</span><strong>Investor financials</strong><span>Scenarios at $6,000 a day, day-rate options at $5,000, $4,000 and $3,000, startup with the plan's build labor (paid welding, family build), the other three ways to build it, break-even and truck options.</span><span class="go">Open spreadsheet</span></a>
       <a class="doc" href="https://drive.google.com/file/d/1W9jKjyWaypsuwvTtY53FkCQ3gPvyuLYP/view" target="_blank" rel="noopener"><span class="kind">PDF · 6 pages</span><strong>Legal and permits guide</strong><span>Private vs. public sales, Ducks game days, Oregon and nearby states, insurance and fundraising.</span><span class="go">Open guide</span></a>
       <a class="doc" href="https://drive.google.com/file/d/1aACDR1M6kq6Ufs4REgI7Io7P-peKi85F/view" target="_blank" rel="noopener"><span class="kind">Excel · Google Drive</span><strong>Materials list</strong><span>The cedar floors, the support pickup truck, the solar roof, weight budget with the Dec 2026 weight check, ways to save weight, deck load check, people capacity, costs, lithium power, every material and the one-truck carbon fiber parts.</span><span class="go">Open list</span></a>
-      <a class="doc" href="https://drive.google.com/file/d/1gqj9q4EY8oWkD1LzGa10jCklsmXh70AO/view" target="_blank" rel="noopener"><span class="kind">PDF · 1 page</span><strong>One-page summary</strong><span>Key numbers and a guide to every file in the folder.</span><span class="go">Open summary</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1lA_kknnnfW-GEeHsayp-jkp0RI3n1UIN/view" target="_blank" rel="noopener"><span class="kind">PDF · 1 page</span><strong>One-page summary</strong><span>Key numbers and a guide to every file in the folder.</span><span class="go">Open summary</span></a>
       <a class="doc" href="https://drive.google.com/file/d/10yaxLJ8LZknp-XTGWWB5VjFu7Ub7i2Rs/view" target="_blank" rel="noopener"><span class="kind">PDF · 1 page</span><strong>Founder bio</strong><span>Max Edson: from Charley's Saloon on Maui to B2 Bar and Grill in Eugene.</span><span class="go">Open bio</span></a>
       <a class="doc" href="https://drive.google.com/file/d/1bqKbe_A2WYiH913vZss-7Xtp4CO1cZuX/view" target="_blank" rel="noopener"><span class="kind">PDF · 3 pages</span><strong>Maui appendix</strong><span>A second truck on Maui: market, shipping, startup, a year of bookings, the liquor license question and next steps. Not part of the ask.</span><span class="go">Open appendix</span></a>
       <a class="doc" href="https://drive.google.com/drive/folders/1SUJuSGA5rZbFv2cWY1qcoIR6hOolY3O5" target="_blank" rel="noopener"><span class="kind">Google Drive folder</span><strong>The full package</strong><span>All the files, including the films and the 3D model to download.</span><span class="go">Open folder</span></a>

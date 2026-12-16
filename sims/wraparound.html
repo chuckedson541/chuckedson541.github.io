@@ -66,7 +66,7 @@ dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-
 <div class="wrap">
   <header>
     <h1>Bar Truck Wraparound Deck</h1>
-    <p class="sub">26 ft box · 20 × 15 ft bi-fold deck · side deck with 3-tier sliding Suntuf roof · rear deck from the drop-down door and 10 floating platforms · shade sails · venue setup and teardown</p>
+    <p class="sub">26 ft box · 20 × 15 ft bi-fold deck · side deck with 3-tier sliding solar roof · rear deck from the drop-down door and 10 floating platforms · shade sails · venue setup and teardown</p>
   </header>
 
   <div class="stage">
@@ -130,7 +130,7 @@ dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-
         <li><span class="sw" style="background:var(--accent)"></span>Lift cables (removable)</li>
         <li><span class="sw" style="background:#3b4146"></span>Legs and wheeled swivel jacks</li>
         <li><span class="sw" style="background:#b9c0c6"></span>Removable cable rail panels (1/8 in stainless at 3 in), 10 in cedar drink rail; cedar stair handrails; stairs with honeycomb treads</li>
-        <li><span class="sw" style="background:#6b4a2b"></span>3-tier sliding roof, Bronze Suntuf on aluminum frames, fold-down legs</li>
+        <li><span class="sw" style="background:#1f2a3a"></span>3-tier sliding roof: flexible solar panels on aluminum frames that charge the battery, fold-down legs</li>
         <li><span class="sw" style="background:#cdb48a"></span>Rear deck: drop-down door, 10 floating platforms, 2 shade sails on 4 posts</li>
         <li><span class="sw" style="background:#86705b"></span>Interior: wood-look vinyl plank floor, barnwood veneer walls</li>
       </ul>
@@ -417,17 +417,21 @@ function setStair(lift,fold,railsUp){
   sRails.visible=railsUp<1; sRails.position.y=railsUp*2.6;
 }
 
-// ---------- 3-tier sliding Suntuf roof: stowed under the ceiling, telescopes out under the header ----------
+// ---------- 3-tier sliding solar roof (flexible panels): stowed under the ceiling, telescopes out under the header ----------
 // tiers 19 ft 4 in to 18 ft 8 in wide, 6 ft 4 in deep; each one steps 5 in lower than the one inside it
 const TL=6.33, TP=0.42, TY0=12.10, TBEAM=0.333;
 const T_STOW=-3.7, T_OUT=[1.17,6.75,12.33];          // inner-edge z when stowed / open
 const T_X=[[3.35,22.65],[3.5,22.5],[3.65,22.35]];
 const legZ=k=>k===2?(ZOUT-0.45-T_OUT[2]):TL-0.25;   // tier 3's legs stay just inside the outer rail line
-const suntufCanvas=(()=>{const c=document.createElement('canvas');c.width=64;c.height=256;const g=c.getContext('2d');
-  for(let x=0;x<64;x++){const v=Math.cos(x/64*Math.PI*2);const l=88+v*30;g.fillStyle=`rgb(${l+28},${l},${Math.max(0,l-34)})`;g.fillRect(x,0,1,256);}
+const suntufCanvas=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#d8dde2';g.fillRect(0,0,256,128);                       // panel frame / gaps
+  g.fillStyle='#16202e';g.fillRect(4,4,248,120);                       // one 100 W flexible panel
+  g.strokeStyle='#3c4b60';g.lineWidth=1.2;
+  for(let i=1;i<9;i++){g.beginPath();g.moveTo(4+i*248/9,4);g.lineTo(4+i*248/9,124);g.stroke();}
+  for(let j=1;j<4;j++){g.beginPath();g.moveTo(4,4+j*120/4);g.lineTo(252,4+j*120/4);g.stroke();}
   return c;})();
-function suntufMat(w){const t=new THREE.CanvasTexture(suntufCanvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/(2.6/12)/1,1);
-  return new THREE.MeshStandardMaterial({map:t,color:0xffffff,roughness:.35,metalness:.05,transparent:true,opacity:.78,side:THREE.DoubleSide});}
+function suntufMat(w){const t=new THREE.CanvasTexture(suntufCanvas);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/3.97,TL/1.78);
+  return new THREE.MeshStandardMaterial({map:t,color:0xffffff,roughness:.45,metalness:.15,side:THREE.DoubleSide});}
 const tiers=[];
 [0,1,2].forEach(k=>{
   const [xa,xb]=T_X[k], w=xb-xa, xc=(xa+xb)/2, yT=TY0-k*TP;

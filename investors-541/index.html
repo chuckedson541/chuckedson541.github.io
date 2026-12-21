@@ -195,6 +195,20 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
   .pick{grid-template-columns:96px minmax(0,1fr)}
   .pick img{width:96px}
 }
+/* cost date band: prices are dated; one button brings every cost forward */
+.prices{background:var(--paper-2);border-bottom:1px solid var(--line)}
+.prices .wrap{padding-block:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center}
+.pr-text b{font-family:var(--display);font-size:18px;display:block}
+.pr-text span{color:var(--ink-2);font-size:15px}
+.pr-text.stale span{color:var(--warn);font-weight:700}
+.pr-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:flex-end}
+.pr-ctl label{font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pr-ctl input{width:4.2em;font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.pr-btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:8px;padding:10px 16px;background:var(--rust);color:#fff;cursor:pointer}
+.pr-btn[aria-pressed="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink-2)}
+.pr-note{grid-column:1 / -1;font-size:13px;color:var(--ink-2);max-width:none}
+.esc.upd{text-decoration:underline dotted var(--rust);text-underline-offset:3px;text-decoration-thickness:2px}
+@media (max-width:760px){.prices .wrap{grid-template-columns:minmax(0,1fr)}.pr-ctl{justify-content:flex-start}}
 </style>
 
 <nav class="nav" aria-label="Sections">
@@ -224,10 +238,10 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
       <h1>A bar and venue on one truck, plus a pickup truck</h1>
       <p class="lede">A used 26 ft box truck that unfolds into about 670 sq ft of railed, partly covered deck: a 20 × 15 ft side deck under a three-tier sliding roof, plus a 15 ft rear deck under shade sails, with a straight L-shaped bar inside the box. Built light enough to carry, strong enough for a 136-person crowd, and it drives on a regular license.</p>
       <div class="stats">
-        <div class="stat"><b class="num">$331k</b><span>to buy, build, fit out and open</span></div>
+        <div class="stat"><b class="num"><span class="esc" data-v="startup" data-f="k">$331k</span></b><span>to buy, build, fit out and open</span></div>
         <div class="stat"><b class="num">$6,000</b><span>per event day; add-ons extra</span></div>
-        <div class="stat"><b class="num">$81k</b><span>owner-operator cash a year at 22 days</span></div>
-        <div class="stat"><b class="num">4.1 yrs</b><span>payback, owner-operated</span></div>
+        <div class="stat"><b class="num"><span class="esc" data-v="cash.C.6000" data-f="k">$81k</span></b><span>owner-operator cash a year at 22 days</span></div>
+        <div class="stat"><b class="num"><span class="esc" data-v="pb.C.6000" data-f="yrs">4.1 yrs</span></b><span>payback, owner-operated</span></div>
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#watch">Watch the film</a>
@@ -246,6 +260,17 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     </div>
   </div>
 </header>
+<section class="prices" id="prices" aria-label="Cost date">
+  <div class="wrap">
+    <div class="pr-text" id="prText"><b id="prHead">Costs priced December 2026</b><span id="prSub">Every cost on this page is in December 2026 dollars.</span></div>
+    <div class="pr-ctl">
+      <label>Build costs <input id="rB" type="number" inputmode="decimal" step="0.1" min="0" max="25" value="6.8" aria-label="Build cost increase, percent a year">% a year</label>
+      <label>Running costs <input id="rO" type="number" inputmode="decimal" step="0.1" min="0" max="25" value="3.7" aria-label="Running cost increase, percent a year">% a year</label>
+      <button class="pr-btn" id="prBtn" type="button" aria-pressed="false">Update costs to today</button>
+    </div>
+    <p class="note pr-note" id="prNote">The button recalculates every cost on the page from today's date: startup, build paths, truck options, the Maui truck, running costs, profits, paybacks, break-even days and the ask. Build costs (truck, deck, interior, gear, build labor, engineering, shipping) rise 6.8% a year, the average yearly rise in US construction input prices from February 2020 to November 2026 (BLS producer price index, AGC tables). Running costs (crew, owner pay, fuel, insurance, licenses, upkeep, payroll reserve) rise 3.7% a year, the rise in US consumer prices in the 12 months to November 2026 (BLS). You can change both rates. Day rates stay at $6,000 and $3,500, so profits shrink and paybacks lengthen. The linked documents (spreadsheet, pitch deck and appendices) keep the prices they were written with.</p>
+  </div>
+</section>
 
 <main>
 <section class="band" id="watch" aria-labelledby="watch-h">
@@ -319,7 +344,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
       <div class="path"><span class="tag">Folding stairs</span><h3>Shop drawings and cut list</h3><p>Two 44 in stairs, 7 risers of 6-7/8 in, 1/4 in aluminum plate stringers. Each one hooks onto the deck and stands on two leveling feet, folds to about 10 in thick and weighs about 180 lb.</p></div>
       <div class="path"><span class="tag">Build files</span><h3>CAD</h3><p>Real-size CAD for the hinge and stair in FreeCAD (STEP export) and OpenSCAD (flat DXF for a cutting shop).</p></div>
     </div>
-    <p class="note">Platform legs: each of the 60 legs folds flat under its platform, telescopes in 1/2 in steps and finishes on a 5,000 lb swivel leveling foot for uneven ground. Folding knee braces and clip-on cross braces stop the deck from swaying under a crowd, and custom stainless over-center latches tie the platforms to each other and the door every 24 in, with tapered dowels that keep the seams flush. The outer side-deck leaf is honeycomb panel and the lounge set is aluminum outdoor furniture. Startup, with the welding shop and family build, is $331,378.</p>
+    <p class="note">Platform legs: each of the 60 legs folds flat under its platform, telescopes in 1/2 in steps and finishes on a 5,000 lb swivel leveling foot for uneven ground. Folding knee braces and clip-on cross braces stop the deck from swaying under a crowd, and custom stainless over-center latches tie the platforms to each other and the door every 24 in, with tapered dowels that keep the seams flush. The outer side-deck leaf is honeycomb panel and the lounge set is aluminum outdoor furniture. Startup, with the welding shop and family build, is <span class="esc" data-v="startup" data-f="usd">$331,379</span>.</p>
   </div>
 </section>
 
@@ -328,7 +353,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     <div class="head">
       <p class="label">The numbers</p>
       <h2 id="numbers-h">Annual scenarios</h2>
-      <p class="lede">Three one-year scenarios for Oregon: 15 event days a year on the low end, 30 on the high end, and 22 in between, at a $6,000 base rate per event day with the host supplying the alcohol. Alcohol supplied by the bar, extra hours and other add-ons are billed separately and not counted. Break-even after owner pay is about 11 to 18 event days a year. Demand at $6,000 a day is unproven; it is about twice what trailer bars charge, so the day-rate options below run the same model at $5,000, $4,000 and $3,000.</p>
+      <p class="lede">Three one-year scenarios for Oregon: 15 event days a year on the low end, 30 on the high end, and 22 in between, at a $6,000 base rate per event day with the host supplying the alcohol. Alcohol supplied by the bar, extra hours and other add-ons are billed separately and not counted. Break-even after owner pay is about <span class="esc" data-v="be.B.6000" data-f="int">11</span> to <span class="esc" data-v="be.D.6000" data-f="int">18</span> event days a year. Demand at $6,000 a day is unproven; it is about twice what trailer bars charge, so the day-rate options below run the same model at $5,000, $4,000 and $3,000.</p>
     </div>
     <div class="two">
       <div class="tbl">
@@ -337,41 +362,41 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
           <tbody>
             <tr><td>Event days × day rate</td><td>15 × $6,000</td><td>22 × $6,000</td><td>30 × $6,000</td></tr>
             <tr><td>Revenue</td><td>$90,000</td><td>$132,000</td><td>$180,000</td></tr>
-            <tr><td>Owner / manager pay</td><td>$30,000</td><td>$45,000</td><td>$60,000</td></tr>
-            <tr><td>Profit after owner pay</td><td>$19,425</td><td>$35,760</td><td>$53,900</td></tr>
-            <tr class="plan"><td>Owner-operator cash</td><td>$49,425</td><td>$80,760</td><td>$113,900</td></tr>
-            <tr><td>Payback on startup</td><td>6.7 yrs</td><td>4.1 yrs</td><td>2.9 yrs</td></tr>
+            <tr><td>Owner / manager pay</td><td><span class="esc" data-v="owner.B" data-f="usd">$30,000</span></td><td><span class="esc" data-v="owner.C" data-f="usd">$45,000</span></td><td><span class="esc" data-v="owner.D" data-f="usd">$60,000</span></td></tr>
+            <tr><td>Profit after owner pay</td><td><span class="esc" data-v="profit.B" data-f="usd">$19,425</span></td><td><span class="esc" data-v="profit.C" data-f="usd">$35,760</span></td><td><span class="esc" data-v="profit.D" data-f="usd">$53,900</span></td></tr>
+            <tr class="plan"><td>Owner-operator cash</td><td><span class="esc" data-v="cash.B.6000" data-f="usd">$49,425</span></td><td><span class="esc" data-v="cash.C.6000" data-f="usd">$80,760</span></td><td><span class="esc" data-v="cash.D.6000" data-f="usd">$113,900</span></td></tr>
+            <tr><td>Payback on startup</td><td><span class="esc" data-v="pb.B.6000" data-f="yrs">6.7 yrs</span></td><td><span class="esc" data-v="pb.C.6000" data-f="yrs">4.1 yrs</span></td><td><span class="esc" data-v="pb.D.6000" data-f="yrs">2.9 yrs</span></td></tr>
           </tbody>
         </table>
       </div>
       <div>
-        <h3 style="margin-bottom:16px">Startup cost: $331,378</h3>
+        <h3 style="margin-bottom:16px">Startup cost: <span class="esc" data-v="startup" data-f="usd">$331,379</span></h3>
         <div class="bars num">
-          <div class="bar"><span>Deck, solar roof, rear deck, rails, sails, stairs, leg box</span><i class="big" style="width:100%"></i><b>$102,485</b></div>
-          <div class="bar"><span>Build labor: welding shop, family build</span><i style="width:78%"></i><b>$80,255</b></div>
-          <div class="bar"><span>Used 26 ft box truck</span><i style="width:44%"></i><b>$45,000</b></div>
-          <div class="bar"><span>Straight L bar, glasswasher, lithium power, sinks, water, interior, wrap</span><i class="big" style="width:44%"></i><b>$45,546</b></div>
-          <div class="bar"><span>Support pickup truck, chairs, tables, ice chests</span><i style="width:24%"></i><b>$24,397</b></div>
-          <div class="bar"><span>Structural engineering: stamped drawings, first-setup letter, load test, re-checks</span><i style="width:10%"></i><b>$10,695</b></div>
-          <div class="bar"><span>Working capital</span><i style="width:10%"></i><b>$10,000</b></div>
-          <div class="bar"><span>Bar equipment, glassware, POS</span><i style="width:8%"></i><b>$8,000</b></div>
-          <div class="bar"><span>Licensing, legal, insurance, branding</span><i style="width:5%"></i><b>$5,000</b></div>
+          <div class="bar"><span>Deck, solar roof, rear deck, rails, sails, stairs, leg box</span><i class="big" style="width:100%"></i><b><span class="esc" data-v="deck" data-f="usd">$102,485</span></b></div>
+          <div class="bar"><span>Build labor: welding shop, family build</span><i style="width:78%"></i><b><span class="esc" data-v="labor" data-f="usd">$80,255</span></b></div>
+          <div class="bar"><span>Used 26 ft box truck</span><i style="width:44%"></i><b><span class="esc" data-v="truck" data-f="usd">$45,000</span></b></div>
+          <div class="bar"><span>Straight L bar, glasswasher, lithium power, sinks, water, interior, wrap</span><i class="big" style="width:44%"></i><b><span class="esc" data-v="interior" data-f="usd">$45,546</span></b></div>
+          <div class="bar"><span>Support pickup truck, chairs, tables, ice chests</span><i style="width:24%"></i><b><span class="esc" data-v="pickup" data-f="usd">$24,398</span></b></div>
+          <div class="bar"><span>Structural engineering: stamped drawings, first-setup letter, load test, re-checks</span><i style="width:10%"></i><b><span class="esc" data-v="eng" data-f="usd">$10,695</span></b></div>
+          <div class="bar"><span>Working capital</span><i style="width:10%"></i><b><span class="esc" data-v="wc" data-f="usd">$10,000</span></b></div>
+          <div class="bar"><span>Bar equipment, glassware, POS</span><i style="width:8%"></i><b><span class="esc" data-v="bareq" data-f="usd">$8,000</span></b></div>
+          <div class="bar"><span>Licensing, legal, insurance, branding</span><i style="width:5%"></i><b><span class="esc" data-v="lic" data-f="usd">$5,000</span></b></div>
         </div>
-        <div class="total num"><span>Total</span><span>$331,378</span></div>
+        <div class="total num"><span>Total</span><span><span class="esc" data-v="startup" data-f="usd">$331,379</span></span></div>
         <p class="note">Materials carry a 15% contingency. Build labor is the plan: a certified welding shop does the welding and family and owners do the rest, with paid shop time, tools, shop space, a licensed electrician and a weld inspection. The largest costs are the honeycomb deck panels, the build labor and the lithium power system. The other ways to build it are under <a href="#build"><b>Who builds it</b></a>.</p>
       </div>
     </div>
     <h3 style="margin:44px 0 6px">Day-rate options</h3>
-    <p class="note" style="margin:0 0 16px">If the market won't pay $6,000: the same costs and event days at lower day rates. Owner-operator cash a year (profit + owner pay) on the $331,378 startup.</p>
+    <p class="note" style="margin:0 0 16px">If the market won't pay $6,000: the same costs and event days at lower day rates. Owner-operator cash a year (profit + owner pay) on the <span class="esc" data-v="startup" data-f="usd">$331,379</span> startup.</p>
     <div class="tbl">
       <table class="num">
         <thead><tr><th>Day rate</th><th>15 days</th><th>22 days</th><th>30 days</th><th>Payback, 22 days</th><th>Break-even days</th></tr></thead>
-        <tbody><tr class="plan"><td>$6,000 (plan)</td><td>$49,425</td><td>$80,760</td><td>$113,900</td><td>4.1 yrs</td><td>11–18</td></tr><tr><td>$5,000</td><td>$36,525</td><td>$61,620</td><td>$87,500</td><td>5.4 yrs</td><td>14–23</td></tr><tr><td>$4,000</td><td>$23,625</td><td>$42,480</td><td>$61,100</td><td>7.8 yrs</td><td>18–30</td></tr><tr><td>$3,000</td><td>$10,725</td><td>$23,340</td><td>$34,700</td><td>14.2 yrs</td><td>26–45</td></tr></tbody>
+        <tbody><tr class="plan"><td>$6,000 (plan)</td><td><span class="esc" data-v="cash.B.6000" data-f="usd">$49,425</span></td><td><span class="esc" data-v="cash.C.6000" data-f="usd">$80,760</span></td><td><span class="esc" data-v="cash.D.6000" data-f="usd">$113,900</span></td><td><span class="esc" data-v="pb.C.6000" data-f="yrs">4.1 yrs</span></td><td><span class="esc" data-v="be.B.6000" data-f="int">11</span>–<span class="esc" data-v="be.D.6000" data-f="int">18</span></td></tr><tr><td>$5,000</td><td><span class="esc" data-v="cash.B.5000" data-f="usd">$36,525</span></td><td><span class="esc" data-v="cash.C.5000" data-f="usd">$61,620</span></td><td><span class="esc" data-v="cash.D.5000" data-f="usd">$87,500</span></td><td><span class="esc" data-v="pb.C.5000" data-f="yrs">5.4 yrs</span></td><td><span class="esc" data-v="be.B.5000" data-f="int">14</span>–<span class="esc" data-v="be.D.5000" data-f="int">23</span></td></tr><tr><td>$4,000</td><td><span class="esc" data-v="cash.B.4000" data-f="usd">$23,625</span></td><td><span class="esc" data-v="cash.C.4000" data-f="usd">$42,480</span></td><td><span class="esc" data-v="cash.D.4000" data-f="usd">$61,100</span></td><td><span class="esc" data-v="pb.C.4000" data-f="yrs">7.8 yrs</span></td><td><span class="esc" data-v="be.B.4000" data-f="int">18</span>–<span class="esc" data-v="be.D.4000" data-f="int">30</span></td></tr><tr><td>$3,000</td><td><span class="esc" data-v="cash.B.3000" data-f="usd">$10,725</span></td><td><span class="esc" data-v="cash.C.3000" data-f="usd">$23,340</span></td><td><span class="esc" data-v="cash.D.3000" data-f="usd">$34,700</span></td><td><span class="esc" data-v="pb.C.3000" data-f="yrs">14.2 yrs</span></td><td><span class="esc" data-v="be.B.3000" data-f="int">26</span>–<span class="esc" data-v="be.D.3000" data-f="int">45</span></td></tr></tbody>
       </table>
     </div>
-    <p class="note">At $5,000 it still pays back in about five years at 22 days; at $4,000 in about seven, needing 23 event days just to cover owner pay. At $3,000 profit after owner pay is negative at every volume modeled. Break-even = event days a year for profit after owner pay to reach zero (conservative to upside cost levels).</p>
+    <p class="note">At $5,000 it still pays back in about <span class="esc" data-v="pbw.C.5000" data-f="word">five</span> years at 22 days; at $4,000 in about <span class="esc" data-v="pbw.C.4000" data-f="word">eight</span>, needing <span class="esc" data-v="be.C.4000" data-f="int">23</span> event days just to cover owner pay. At $3,000 profit after owner pay is negative at every volume modeled. Break-even = event days a year for profit after owner pay to reach zero (conservative to upside cost levels).</p>
     <h3 style="margin:44px 0 6px" id="build-options">The build</h3>
-    <p class="note" style="margin:0 0 16px">Where guests walk (the inner side-deck leaf, the rear door deck and the ten platforms), 5/4 western red cedar is set flush inside 2.5 in aluminum edge frames, like an old-west saloon porch with clean metal edges. The outer side-deck leaf stays honeycomb panel because it faces out on the road, and the railings stay raw aluminum. The cedar needs a seasonal oil touch-up (about $350 a year, in the upkeep line). The sliding roof is solar: flexible panels in place of the Suntuf, with a charge controller that charges the lithium pack (about $10,500 and 350 lb more than Suntuf, in the startup). Details on the Cedar floors tab of the materials list.</p>
+    <p class="note" style="margin:0 0 16px">Where guests walk (the inner side-deck leaf, the rear door deck and the ten platforms), 5/4 western red cedar is set flush inside 2.5 in aluminum edge frames, like an old-west saloon porch with clean metal edges. The outer side-deck leaf stays honeycomb panel because it faces out on the road, and the railings stay raw aluminum. The cedar needs a seasonal oil touch-up (about <span class="esc" data-v="cedar.oil" data-f="usd">$350</span> a year, in the upkeep line). The sliding roof is solar: flexible panels in place of the Suntuf, with a charge controller that charges the lithium pack (about <span class="esc" data-v="solar.more" data-f="usd100">$10,500</span> and 350 lb more than Suntuf, in the startup). Details on the Cedar floors tab of the materials list.</p>
     <p class="note">Illustrative model, not a forecast. Every assumption is editable in the Investor Financials spreadsheet, including the Day-rate options tab.</p>
   </div>
 </section>
@@ -382,24 +407,24 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     <div class="head">
       <p class="label">Who builds it</p>
       <h2 id="build-h">The plan: pay for the welding, build the rest ourselves</h2>
-      <p class="lede">The $331,378 startup is path 3: a certified welding shop does the aluminum welding and family and owners build the rest. Everything but the build labor is $251,123. The build is about 1,575 shop hours (est.), and about 600 of them are welding. Here is what the labor adds four ways, at Eugene-Springfield and Oregon rates: a family crew at $30 an hour if paid, a welding shop at $110 an hour, a pro builder at $125 an hour plus a 10% materials markup, and a licensed electrician at $115 an hour.</p>
+      <p class="lede">The <span class="esc" data-v="startup" data-f="usd">$331,379</span> startup is path 3: a certified welding shop does the aluminum welding and family and owners build the rest. Everything but the build labor is <span class="esc" data-v="nonlabor" data-f="usd">$251,124</span>. The build is about 1,575 shop hours (est.), and about 600 of them are welding. Here is what the labor adds four ways, at Eugene-Springfield and Oregon rates: a family crew at <span class="esc" data-v="rate.family" data-f="rate">$30 an hour</span> if paid, a welding shop at <span class="esc" data-v="rate.weld" data-f="rate">$110 an hour</span>, a pro builder at <span class="esc" data-v="rate.pro" data-f="rate">$125 an hour</span> plus a 10% materials markup, and a licensed electrician at <span class="esc" data-v="rate.elec" data-f="rate">$115 an hour</span>.</p>
     </div>
     <div class="tbl">
       <table class="num buildtbl">
         <thead><tr><th></th><th>1. Family build, volunteer</th><th>2. Family build, paid</th><th>3. The plan: pay for the welding; family and owners do the rest</th><th>4. Pro shop, turnkey</th></tr></thead>
         <tbody>
-          <tr class="wraprow"><td>Who does the work</td><td>Friends and family, about 2,130 hours</td><td>The same crew at $30 an hour</td><td>Certified welders 603 hours; family about 1,310 hours</td><td>A builder, about 1,730 hours</td></tr>
-          <tr><td>Labor, tools, shop space, inspections</td><td>$24,490</td><td>$95,932</td><td>$80,255</td><td>$232,435</td></tr>
-          <tr class="plan"><td>Total startup</td><td>$275,613</td><td>$347,055</td><td>$331,378</td><td>$483,558</td></tr>
-          <tr><td>If the hours run 25% over</td><td>$278,836</td><td>$368,138</td><td>$350,192</td><td>$537,699</td></tr>
-          <tr><td>Payback, owner-operated (22 days at $6,000)</td><td>3.4 yrs</td><td>4.3 yrs</td><td>4.1 yrs</td><td>6.0 yrs</td></tr>
+          <tr class="wraprow"><td>Who does the work</td><td>Friends and family, about 2,130 hours</td><td>The same crew at <span class="esc" data-v="rate.family" data-f="rate">$30 an hour</span></td><td>Certified welders 603 hours; family about 1,310 hours</td><td>A builder, about 1,730 hours</td></tr>
+          <tr><td>Labor, tools, shop space, inspections</td><td><span class="esc" data-v="plab.1" data-f="usd">$24,491</span></td><td><span class="esc" data-v="plab.2" data-f="usd">$95,933</span></td><td><span class="esc" data-v="labor" data-f="usd">$80,255</span></td><td><span class="esc" data-v="plab.4" data-f="usd">$232,436</span></td></tr>
+          <tr class="plan"><td>Total startup</td><td><span class="esc" data-v="ptot.1" data-f="usd">$275,615</span></td><td><span class="esc" data-v="ptot.2" data-f="usd">$347,057</span></td><td><span class="esc" data-v="startup" data-f="usd">$331,379</span></td><td><span class="esc" data-v="ptot.4" data-f="usd">$483,560</span></td></tr>
+          <tr><td>If the hours run 25% over</td><td><span class="esc" data-v="pover.1" data-f="usd">$278,838</span></td><td><span class="esc" data-v="pover.2" data-f="usd">$368,141</span></td><td><span class="esc" data-v="pover.3" data-f="usd">$350,193</span></td><td><span class="esc" data-v="pover.4" data-f="usd">$537,701</span></td></tr>
+          <tr><td>Payback, owner-operated (22 days at $6,000)</td><td><span class="esc" data-v="ppb.1" data-f="yrs">3.4 yrs</span></td><td><span class="esc" data-v="ppb.2" data-f="yrs">4.3 yrs</span></td><td><span class="esc" data-v="pb.C.6000" data-f="yrs">4.1 yrs</span></td><td><span class="esc" data-v="ppb.4" data-f="yrs">6.0 yrs</span></td></tr>
           <tr class="wraprow"><td>Time to build (est.)</td><td>About 25 weeks</td><td>About 25 weeks</td><td>About 17 weeks</td><td>About 17 weeks, plus the shop's wait list</td></tr>
         </tbody>
       </table>
     </div>
     <div class="paths" style="margin-top:28px">
-      <div class="path"><span class="tag">Family build</span><h3>Cheapest in cash</h3><p>Volunteers save about $60,000 of labor at local wages. The cash goes to shop space, tools, consumables, a licensed electrician for the 120/240 V side and a certified welding inspector. Slowest, and the crew carries the schedule and weld quality.</p></div>
-      <div class="path"><span class="tag">Paid welding · the plan</span><h3>Certified welds, family finish</h3><p>A welding shop cuts, fits and welds the frames, legs, stairs, rail sockets and box structure, the parts a crowd stands on. The family does the carbon roof, panels, rails, power, plumbing, interior and bar. Paying the family for their hours too would add about $40,300.</p></div>
+      <div class="path"><span class="tag">Family build</span><h3>Cheapest in cash</h3><p>Volunteers save about <span class="esc" data-v="save.vol" data-f="usd1000">$60,000</span> of labor at local wages. The cash goes to shop space, tools, consumables, a licensed electrician for the 120/240 V side and a certified welding inspector. Slowest, and the crew carries the schedule and weld quality.</p></div>
+      <div class="path"><span class="tag">Paid welding · the plan</span><h3>Certified welds, family finish</h3><p>A welding shop cuts, fits and welds the frames, legs, stairs, rail sockets and box structure, the parts a crowd stands on. The family does the carbon roof, panels, rails, power, plumbing, interior and bar. Paying the family for their hours too would add about <span class="esc" data-v="save.paid" data-f="usd100">$40,300</span>.</p></div>
       <div class="path"><span class="tag">Pro shop</span><h3>Least work for us</h3><p>Fixed price and a warranty if the contract says so, but the highest startup and the longest payback. Custom truck builds typically take 12 to 20 weeks from contract to keys.</p></div>
     </div>
     <p class="note">The deck is checked to a 100 psf crowd load, so structural aluminum welds should be done or inspected to AWS D1.2; the engineer who stamps the drawings will want welder certifications or an inspection report. Hours are estimates for a one-off build of this design; get two or three shop quotes before deciding. The pitch deck, summary and the ask all use path 3. Rates, hours and sources are on the Build labor tab of the Investor Financials spreadsheet.</p>
@@ -411,17 +436,17 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     <div class="head">
       <p class="label">Vehicle options</p>
       <h2 id="options-h">Used box truck is the plan</h2>
-      <p class="lede">Used 26 ft box trucks are plentiful: one listing site showed 25 for sale at $26k to $75k, median about $40k. New ones list for about $120k to $140k.</p>
+      <p class="lede">Used 26 ft box trucks are plentiful: one listing site showed 25 for sale at <span class="esc" data-v="mkt.lo" data-f="k">$26k</span> to <span class="esc" data-v="mkt.hi" data-f="k">$75k</span>, median about <span class="esc" data-v="mkt.med" data-f="k">$40k</span>. New ones list for about <span class="esc" data-v="mkt.newlo" data-f="k">$120k</span> to <span class="esc" data-v="mkt.newhi" data-f="k">$140k</span>.</p>
     </div>
     <div class="tbl">
       <table class="num">
         <thead><tr><th>Base vehicle (with the wraparound deck)</th><th>Vehicle</th><th>Startup</th><th>Payback</th><th>License</th></tr></thead>
         <tbody>
-          <tr><td>Used box truck, high miles (~250k mi)</td><td>$35k</td><td>$321k</td><td>4.1 yrs</td><td><span class="pill ok">No CDL</span></td></tr>
-          <tr class="plan"><td>Used box truck, lower miles · the plan</td><td>$45k</td><td>$331k</td><td>4.1 yrs</td><td><span class="pill ok">No CDL</span></td></tr>
-          <tr><td>New box truck, full warranty</td><td>$127k</td><td>$413k</td><td>5.0 yrs</td><td><span class="pill ok">No CDL</span></td></tr>
-          <tr><td>Pickup truck + fifth-wheel trailer, both used</td><td>$84k</td><td>$370k</td><td>4.6 yrs</td><td><span class="pill cdl">Likely Class A</span></td></tr>
-          <tr><td>Pickup truck + fifth-wheel trailer, both new</td><td>$120k</td><td>$406k</td><td>5.0 yrs</td><td><span class="pill cdl">Likely Class A</span></td></tr>
+          <tr><td>Used box truck, high miles (~250k mi)</td><td><span class="esc" data-v="veh.1" data-f="k">$35k</span></td><td><span class="esc" data-v="vst.1" data-f="k">$321k</span></td><td><span class="esc" data-v="vpb.1" data-f="yrs">4.1 yrs</span></td><td><span class="pill ok">No CDL</span></td></tr>
+          <tr class="plan"><td>Used box truck, lower miles · the plan</td><td><span class="esc" data-v="veh.2" data-f="k">$45k</span></td><td><span class="esc" data-v="vst.2" data-f="k">$331k</span></td><td><span class="esc" data-v="vpb.2" data-f="yrs">4.1 yrs</span></td><td><span class="pill ok">No CDL</span></td></tr>
+          <tr><td>New box truck, full warranty</td><td><span class="esc" data-v="veh.3" data-f="k">$127k</span></td><td><span class="esc" data-v="vst.3" data-f="k">$413k</span></td><td><span class="esc" data-v="vpb.3" data-f="yrs">5.0 yrs</span></td><td><span class="pill ok">No CDL</span></td></tr>
+          <tr><td>Pickup truck + fifth-wheel trailer, both used</td><td><span class="esc" data-v="veh.4" data-f="k">$84k</span></td><td><span class="esc" data-v="vst.4" data-f="k">$370k</span></td><td><span class="esc" data-v="vpb.4" data-f="yrs">4.6 yrs</span></td><td><span class="pill cdl">Likely Class A</span></td></tr>
+          <tr><td>Pickup truck + fifth-wheel trailer, both new</td><td><span class="esc" data-v="veh.5" data-f="k">$120k</span></td><td><span class="esc" data-v="vst.5" data-f="k">$406k</span></td><td><span class="esc" data-v="vpb.5" data-f="yrs">5.0 yrs</span></td><td><span class="pill cdl">Likely Class A</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -458,7 +483,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
           <li><b>A venue, not a counter.</b> <span>670 sq ft of railed, partly covered deck in one booking.</span></li>
           <li><b>No CDL.</b> <span>The largest truck a regular license allows, so drivers are easy to staff.</span></li>
           <li><b>Built for Oregon weather.</b> <span>The sliding roof keeps rain off the side deck.</span></li>
-          <li><b>Certified welds, family build.</b> <span>A welding shop welds the structure a crowd stands on; family and owners do the rest, keeping build labor to about $80,000.</span></li>
+          <li><b>Certified welds, family build.</b> <span>A welding shop welds the structure a crowd stands on; family and owners do the rest, keeping build labor to about <span class="esc" data-v="labor" data-f="usd1000">$80,000</span>.</span></li>
           <li><b>Built for a crowd.</b> <span>Checked to a 100 psf crowd load; up to 136 people standing with two stairs.</span></li>
           <li><b>Silent power.</b> <span>A 15 kWh lithium pack under the frame runs two events per charge, no generator noise at private events.</span></li>
           <li><b>Two vehicles, no CDL.</b> <span>The truck carries the venue; a used support pickup truck carries chairs, tables, ice and drinks, and runs errands.</span></li>
@@ -468,12 +493,12 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
       <div class="cons">
         <h3 style="margin-bottom:16px">Cons and risks</h3>
         <ul>
-          <li><b>Not built yet.</b> <span>Requires engineer sign-off and a first build. About 17 weeks with the welding shop and the family crew working in parallel; a turnkey pro shop would cost about $138,000 more.</span></li>
+          <li><b>Not built yet.</b> <span>Requires engineer sign-off and a first build. About 17 weeks with the welding shop and the family crew working in parallel; a turnkey pro shop would cost about <span class="esc" data-v="pro.more" data-f="usd1000">$138,000</span> more.</span></li>
           <li><b>Seasonality.</b> <span>Peak May to October; ski areas and holiday corporate events fill some of winter (the roof slides in under snow).</span></li>
           <li><b>Licensing work.</b> <span>Public sales need food at every event and $300k liquor coverage.</span></li>
           <li><b>Weight.</b> <span>With the support pickup truck, the solar roof and the full bar equipment, the Dec 2026 weight check puts the loaded truck about 470 lb under a 10,000 lb payload (about 1,470 lb under 11,000 lb), counting the side-wall section and roll-up door the conversion removes. That needs a truck with no liftgate (a rail liftgate weighs 1,100 to 1,350 lb) and depends on the carbon fiber and other lighter parts. The truck is chosen for payload, weighed before purchase, and weighed again when built.</span></li>
           <li><b>Setup and wind.</b> <span>A small crew and a few hours; roof and sails retract above 20 mph.</span></li>
-          <li><b>Price untested.</b> <span>$6,000 a day is about twice what trailer bars charge. The product is the venue, not the drinks; demand is unproven. At $4,000 it still pays back in about eight years at 22 days; at $3,000 it does not cover owner pay.</span></li>
+          <li><b>Price untested.</b> <span>$6,000 a day is about twice what trailer bars charge. The product is the venue, not the drinks; demand is unproven. At $4,000 it still pays back in about <span class="esc" data-v="pbw.C.4000" data-f="word">eight</span> years at 22 days; at $3,000 it does not cover owner pay.</span></li>
         </ul>
       </div>
     </div>
@@ -485,21 +510,21 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     <div class="head">
       <p class="label">Appendix: a second truck</p>
       <h2 id="maui-h">Maui, after Oregon proves it</h2>
-      <p class="lede">A second truck, the same design, built in Eugene and shipped one way to Maui with its support pickup truck. It would work as a catering bar and private-event venue at estates, ranches, farms and event lawns, run year-round by a local crew of 3 to 4. Not part of the $335,000 ask: a Maui truck would be a separate raise once the Oregon truck has proven the design and the price for a season.</p>
+      <p class="lede">A second truck, the same design, built in Eugene and shipped one way to Maui with its support pickup truck. It would work as a catering bar and private-event venue at estates, ranches, farms and event lawns, run year-round by a local crew of 3 to 4. Not part of the <span class="esc" data-v="ask" data-f="usd">$335,000</span> ask: a Maui truck would be a separate raise once the Oregon truck has proven the design and the price for a season.</p>
     </div>
     <div class="two">
       <div class="tbl">
         <table class="num">
           <thead><tr><th>Second truck, startup</th><th>Cost</th></tr></thead>
           <tbody>
-            <tr><td>Truck, deck, roof, bar, power, build labor, support pickup truck and gear (Oregon plan)</td><td>$305,683</td></tr>
-            <tr><td>Engineering re-check of the same design</td><td>$1,500</td></tr> <tr><td>Field letter and load test on the Maui build (est.)</td><td>$2,530</td></tr>
-            <tr><td>Ship the bar truck one way, with a parts container (est.)</td><td>$23,500</td></tr>
-            <tr><td>Ship the support pickup truck to Kahului (est.)</td><td>$3,300</td></tr>
-            <tr><td>Lithium battery pack shipped separately as hazmat (est.)</td><td>$2,500</td></tr>
-            <tr><td>Maui licensing, legal, excise tax registration (est.)</td><td>$5,000</td></tr>
-            <tr><td>Working capital, about 2 months of Maui payroll (est.)</td><td>$40,000</td></tr>
-            <tr class="plan"><td>Total, $52,635 more than the Oregon truck</td><td>$384,013</td></tr>
+            <tr><td>Truck, deck, roof, bar, power, build labor, support pickup truck and gear (Oregon plan)</td><td><span class="esc" data-v="m.base" data-f="usd">$305,684</span></td></tr>
+            <tr><td>Engineering re-check of the same design</td><td><span class="esc" data-v="m.recheck" data-f="usd">$1,500</span></td></tr> <tr><td>Field letter and load test on the Maui build (est.)</td><td><span class="esc" data-v="m.letter" data-f="usd">$2,530</span></td></tr>
+            <tr><td>Ship the bar truck one way, with a parts container (est.)</td><td><span class="esc" data-v="m.ship" data-f="usd">$23,500</span></td></tr>
+            <tr><td>Ship the support pickup truck to Kahului (est.)</td><td><span class="esc" data-v="m.pickup" data-f="usd">$3,300</span></td></tr>
+            <tr><td>Lithium battery pack shipped separately as hazmat (est.)</td><td><span class="esc" data-v="m.hazmat" data-f="usd">$2,500</span></td></tr>
+            <tr><td>Maui licensing, legal, excise tax registration (est.)</td><td><span class="esc" data-v="m.lic" data-f="usd">$5,000</span></td></tr>
+            <tr><td>Working capital, about 2 months of Maui payroll (est.)</td><td><span class="esc" data-v="m.wc" data-f="usd">$40,000</span></td></tr>
+            <tr class="plan"><td>Total, <span class="esc" data-v="m.more" data-f="usd">$52,635</span> more than the Oregon truck</td><td><span class="esc" data-v="m.total" data-f="usd">$384,014</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -507,10 +532,10 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
         <table class="num">
           <thead><tr><th>Bookings a year</th><th>Crew</th><th>Profit at $6,000</th><th>Profit at $3,500</th></tr></thead>
           <tbody>
-            <tr><td>104 (2 a week)</td><td>3</td><td>$258,928</td><td>$32,728</td></tr>
-            <tr><td>156 (3 a week)</td><td>3</td><td>$522,568</td><td>$183,268</td></tr>
-            <tr><td>200 (peak)</td><td>4</td><td>$656,472</td><td>$221,472</td></tr>
-            <tr class="plan"><td>Break-even</td><td>3</td><td>53</td><td>93</td></tr>
+            <tr><td>104 (2 a week)</td><td>3</td><td><span class="esc" data-v="mp.104.6000" data-f="usd">$258,928</span></td><td><span class="esc" data-v="mp.104.3500" data-f="usd">$32,728</span></td></tr>
+            <tr><td>156 (3 a week)</td><td>3</td><td><span class="esc" data-v="mp.156.6000" data-f="usd">$522,568</span></td><td><span class="esc" data-v="mp.156.3500" data-f="usd">$183,268</span></td></tr>
+            <tr><td>200 (peak)</td><td>4</td><td><span class="esc" data-v="mp.200.6000" data-f="usd">$656,472</span></td><td><span class="esc" data-v="mp.200.3500" data-f="usd">$221,472</span></td></tr>
+            <tr class="plan"><td>Break-even</td><td>3</td><td><span class="esc" data-v="mbe.6000" data-f="int">53</span></td><td><span class="esc" data-v="mbe.3500" data-f="int">93</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -518,9 +543,9 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     <div class="paths" style="margin-top:22px">
       <div class="path"><span class="tag">Market</span><h3>2.35 million visitors a year</h3><p>Visitors spend about $283 a day each, and spending is above 2019 even with fewer arrivals since the 2023 fire. The state’s visitor ceremony data puts about 4,100 destination celebrations a year on Maui, busiest in May, September and October; corporate retreats and private parties fill the rest.</p></div>
       <div class="path"><span class="tag">Ship, don’t build</span><h3>Built in Eugene, one crossing</h3><p>The design, family crew and welding shop are here; Maui trades cost about 33% more. Matson quotes the truck as oversized cargo and no longer carries lithium-powered vehicles, so the battery pack ships separately. The solar roof suits Maui’s sun; hardware goes marine-grade for the salt air.</p></div>
-      <div class="path"><span class="tag">Make or break</span><h3>Liquor license and price</h3><p>Hawaii’s caterer license goes to businesses that serve food, so the bar needs a food partner or a clear yes to pouring the host’s alcohol. A year-round crew costs $238,000 to $328,000 whether or not it is booked, so $6,000 vs $3,500 a booking decides it. Both get tested with Maui planners and the liquor office first.</p></div>
+      <div class="path"><span class="tag">Make or break</span><h3>Liquor license and price</h3><p>Hawaii’s caterer license goes to businesses that serve food, so the bar needs a food partner or a clear yes to pouring the host’s alcohol. A year-round crew costs <span class="esc" data-v="m.crew3" data-f="usd1000">$238,000</span> to <span class="esc" data-v="m.crew4" data-f="usd1000">$328,000</span> whether or not it is booked, so $6,000 vs $3,500 a booking decides it. Both get tested with Maui planners and the liquor office first.</p></div>
     </div>
-    <p class="note">Profit is before owner pay, loan payments and income tax; 13% of revenue for card fees, supplies, marketing and reserve, $150 a booking for fuel, $30,000 a year fixed. Maui’s 4.5% excise tax is added to the invoice. Details, sources and next steps are in the <a href="https://drive.google.com/file/d/1PPwqPxDDuoroZSYRqlZTp8m-M6RDOclz/view" target="_blank" rel="noopener">Maui appendix</a>.</p>
+    <p class="note">Profit is before owner pay, loan payments and income tax; 13% of revenue for card fees, supplies, marketing and reserve, <span class="esc" data-v="m.fuel" data-f="usd">$150</span> a booking for fuel, <span class="esc" data-v="m.fixed" data-f="usd">$30,000</span> a year fixed. Maui’s 4.5% excise tax is added to the invoice. Details, sources and next steps are in the <a href="https://drive.google.com/file/d/1PPwqPxDDuoroZSYRqlZTp8m-M6RDOclz/view" target="_blank" rel="noopener">Maui appendix</a>.</p>
   </div>
 </section>
 
@@ -580,7 +605,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
   <div class="wrap">
     <div>
       <p class="label">The ask</p>
-      <h2 id="ask-h">$335,000 to build and launch for the 2027 season</h2>
+      <h2 id="ask-h"><span class="esc" data-v="ask" data-f="usd">$335,000</span> to build and launch for the 2027 season</h2>
       <p>Truck, the deck build (a certified welding shop for the welding, family and owners for the rest), a used support pickup truck, the straight L bar, solar roof and lithium power, equipment, licensing and a first-season cushion. Open to equity, a loan repaid from bookings, or a revenue share. Build runs January to April 2027, with first bookings in May.</p>
       <div class="contact">
         <span>Max Edson ·</span>
@@ -595,7 +620,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
 
 <footer>
   <div class="wrap">
-    <span>The Bar Truck · Eugene, Oregon · November 2026</span>
+    <span>The Bar Truck · Eugene, Oregon · <span id="pricedFoot">Costs priced December 2026</span></span>
     <span>Figures are an illustrative model, not a forecast. Licensing notes are a planning guide, not legal advice.</span>
   </div>
 </footer>
@@ -623,6 +648,149 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
     function sel(){var r=document.createRange();r.selectNodeContents(em);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press Ctrl+C';}
     try{navigator.clipboard.writeText(t).then(function(){btn.textContent='Copied';},sel);}catch(e){sel();}
   });
+})();
+</script>
+
+<script>
+/* Cost update: every tagged figure (.esc[data-v]) is recomputed from the Dec 2026 model below. */
+(function(){
+  var BASE_Y=2026, BASE_M=12, PRICED='December 2026';
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+  var ST={truck:45000,deck:102485,labor:80255,interior:45546,pickup:24398,eng:10695,wc:10000,bareq:8000,lic:5000};
+  var OPS={B:{d:15,staff:510,fuel:205,pct:.14,ins:6000,lic:1500,up:9750,own:30000},
+           C:{d:22,staff:560,fuel:205,pct:.13,ins:6000,lic:1500,up:9750,own:45000},
+           D:{d:30,staff:610,fuel:225,pct:.12,ins:7200,lic:1500,up:10750,own:60000}};
+  var RATES=[6000,5000,4000,3000];
+  var PATH={1:{lab:24491,over:3223},2:{lab:95933,over:21084},3:{over:18814},4:{lab:232436,over:54141}};
+  var VEH={1:{v:35000,up:2000},2:{v:null,up:0},3:{v:127000,up:-2000},4:{v:83500,up:1000},5:{v:120000,up:-1000}};
+  var MAUI={recheck:1500,letter:2530,ship:23500,pickup:3300,hazmat:2500,lic:5000,wc:40000,crew3:238352,crew4:327528,fuel:150,fixed:30000};
+  function up(x){return Math.ceil(Math.round(x*100)/100);}
+  function model(fb,fo){
+    var V={},k,s,r;
+    var total=0; for(k in ST){V[k]=up(ST[k]*fb); total+=V[k];}
+    V.startup=total; V.nonlabor=total-V.labor;
+    var fix={}, mar={};
+    for(s in OPS){var o=OPS[s];
+      V['owner.'+s]=up(o.own*fo);
+      var fixed=up(o.ins*fo)+up(o.lic*fo)+up(o.up*fo), var_=(o.staff+o.fuel)*fo;
+      RATES.forEach(function(rate){
+        var cash=up(rate*o.d*(1-o.pct)-o.d*var_-fixed);
+        V['cash.'+s+'.'+rate]=cash;
+        V['pb.'+s+'.'+rate]=cash>0?total/cash:NaN;
+        V['pbw.'+s+'.'+rate]=cash>0?Math.round(total/cash):NaN;
+        var m=rate*(1-o.pct)-var_;
+        V['be.'+s+'.'+rate]=m>0?Math.ceil((fixed+V['owner.'+s])/m):NaN;
+      });
+      V['profit.'+s]=V['cash.'+s+'.6000']-V['owner.'+s];
+    }
+    var cash=V['cash.C.6000'];
+    for(k in PATH){var lab=k==='3'?V.labor:up(PATH[k].lab*fb);
+      if(k!=='3')V['plab.'+k]=lab;
+      var tot=V.nonlabor+lab; V['ptot.'+k]=tot; V['pover.'+k]=tot+up(PATH[k].over*fb); V['ppb.'+k]=tot/cash;}
+    V['rate.family']=up(30*fb);V['rate.weld']=up(110*fb);V['rate.pro']=up(125*fb);V['rate.elec']=up(115*fb);
+    V['save.vol']=60000*fb;V['cedar.oil']=up(350*fo);V['solar.more']=10500*fb;V['save.paid']=40300*fb;V['pro.more']=138000*fb;
+    V['mkt.lo']=26000*fb;V['mkt.hi']=75000*fb;V['mkt.med']=40000*fb;V['mkt.newlo']=120000*fb;V['mkt.newhi']=140000*fb;
+    for(k in VEH){var veh=VEH[k].v===null?V.truck:up(VEH[k].v*fb);
+      V['veh.'+k]=veh; var st=total-V.truck+veh; V['vst.'+k]=st;
+      var vc=up(cash-VEH[k].up*fo); V['vpb.'+k]=vc>0?st/vc:NaN;}
+    V.ask=Math.ceil(total/5000)*5000;
+    V['m.base']=total-V.wc-V.eng-V.lic;
+    var mt=V['m.base'];
+    ['recheck','letter','ship','pickup','hazmat','lic'].forEach(function(n){V['m.'+n]=up(MAUI[n]*fb);mt+=V['m.'+n];});
+    V['m.wc']=up(MAUI.wc*fo); mt+=V['m.wc']; V['m.total']=mt; V['m.more']=mt-total;
+    var crew3=MAUI.crew3*fo, crew4=MAUI.crew4*fo, fuel=MAUI.fuel*fo, fx=MAUI.fixed*fo;
+    V['m.crew3']=crew3;V['m.crew4']=crew4;V['m.fuel']=up(fuel);V['m.fixed']=up(fx);
+    [[104,crew3],[156,crew3],[200,crew4]].forEach(function(b){[6000,3500].forEach(function(rate){
+      V['mp.'+b[0]+'.'+rate]=up(b[0]*rate*.87-b[0]*fuel-fx-b[1]);});});
+    [6000,3500].forEach(function(rate){V['mbe.'+rate]=Math.ceil((fx+crew3)/(rate*.87-fuel));});
+    return V;
+  }
+  function money(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');}
+  var FMT={
+    usd:function(v){return money(v);},
+    k:function(v){return '$'+Math.round(v/1000)+'k';},
+    yrs:function(v){return isFinite(v)?v.toFixed(1)+' yrs':'n/a';},
+    int:function(v){return isFinite(v)?String(v):'n/a';},
+    word:function(v){return isFinite(v)?(WORDS[v]||String(v)):'many';},
+    usd1000:function(v){return money(Math.round(v/1000)*1000);},
+    usd100:function(v){return money(Math.round(v/100)*100);},
+    rate:function(v){return '$'+v+' an hour';}
+  };
+  var els=[].slice.call(document.querySelectorAll('.esc[data-v]'));
+  if(!els.length)return;
+  els.forEach(function(e){e.dataset.base=e.textContent;});
+  var head=document.getElementById('prHead'), sub=document.getElementById('prSub'), txt=document.getElementById('prText');
+  var btn=document.getElementById('prBtn'), rB=document.getElementById('rB'), rO=document.getElementById('rO');
+  // Today, or ?asof=YYYY-MM to preview a later date
+  var now=new Date(), y=now.getFullYear(), m=now.getMonth()+1;
+  var q=/[?&]asof=(\d{4})-(\d{1,2})/.exec(location.search);
+  if(q){y=+q[1];m=+q[2];}
+  var months=0; function setMonths(){months=Math.max(0,(y-BASE_Y)*12+(m-BASE_M));} setMonths();
+  function ago(n){if(n===0)return 'this month'; var yr=Math.floor(n/12), mo=n%12, p=[];
+    if(yr)p.push(yr+(yr===1?' year':' years')); if(mo)p.push(mo+(mo===1?' month':' months')); return p.join(' and ')+' ago';}
+  function pct(x){return (Math.round(x*1000)/10).toFixed(1)+'%';}
+  function rate(inp,def){var v=parseFloat(inp.value); return isFinite(v)&&v>=0&&v<=25?v/100:def;}
+  function show(apply){
+    var fb=1,fo=1;
+    if(apply){fb=Math.pow(1+rate(rB,.068),months/12); fo=Math.pow(1+rate(rO,.037),months/12);}
+    var V=model(fb,fo);
+    els.forEach(function(e){var v=V[e.dataset.v], f=FMT[e.dataset.f];
+      if(v===undefined||!f)return;
+      var t=f(v); e.textContent=t;
+      var changed=apply&&t!==e.dataset.base;
+      e.classList.toggle('upd',changed);
+      if(changed)e.title=PRICED+': '+e.dataset.base; else e.removeAttribute('title');});
+    btn.setAttribute('aria-pressed',apply?'true':'false');
+    if(apply){
+      head.textContent='Costs updated to '+MONTHS[m-1]+' '+y;
+      sub.textContent='Build costs +'+pct(fb-1)+', running costs +'+pct(fo-1)+' since '+PRICED+'. Updated figures are underlined; hover or tap one to see the '+PRICED+' figure.';
+      btn.textContent='Show '+PRICED+' costs'; txt.classList.remove('stale');
+    } else {
+      head.textContent='Costs priced '+PRICED;
+      sub.textContent=months===0?'Every cost on this page is current: priced this month.':'Every cost on this page is in '+PRICED+' dollars, priced '+ago(months)+'. Press the button to bring them up to today.';
+      btn.textContent='Update costs to today'; txt.classList.toggle('stale',months>=3);
+    }
+  }
+  var applied=false;
+  try{applied=localStorage.getItem('costsUpdated')==='1'&&months>0;
+    var sb=localStorage.getItem('rateBuild'), so=localStorage.getItem('rateRun');
+    if(sb)rB.value=sb; if(so)rO.value=so;}catch(e){}
+  show(applied);
+  btn.addEventListener('click',function(){
+    if(months===0&&!applied){sub.textContent='Already current: these costs were priced this month. As months pass, this button raises every cost by the rates beside it.';return;}
+    applied=!applied; show(applied);
+    try{localStorage.setItem('costsUpdated',applied?'1':'0');}catch(e){}
+  });
+  [rB,rO].forEach(function(inp){inp.addEventListener('input',function(){
+    try{localStorage.setItem(inp===rB?'rateBuild':'rateRun',inp.value);}catch(e){}
+    if(applied)show(true);});});
+  window.__costModel=model;
+  // Costs published from the founders' board live in numbers.json beside this page.
+  function num(v){return typeof v==='number'&&isFinite(v)&&v>=0&&v<1e7;}
+  function rebase(){
+    var V=model(1,1);
+    els.forEach(function(e){var v=V[e.dataset.v], f=FMT[e.dataset.f]; if(v!==undefined&&f){e.dataset.base=f(v);}});
+    var mx=0; ['deck','labor','truck','interior','pickup','eng','wc','bareq','lic'].forEach(function(k){mx=Math.max(mx,V[k]);});
+    [].slice.call(document.querySelectorAll('.bars .bar')).forEach(function(b){
+      var s=b.querySelector('.esc[data-v]'), i=b.querySelector('i'); if(s&&i&&V[s.dataset.v]!==undefined)i.style.width=Math.max(2,Math.round(V[s.dataset.v]/mx*100))+'%';});
+    var ft=document.getElementById('pricedFoot'); if(ft)ft.textContent='Costs priced '+PRICED;
+  }
+  try{
+    fetch('numbers.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(!d||!d.st||!d.ops)return;
+      var ok=true,k,s;
+      for(k in ST){if(!num(d.st[k]))ok=false;}
+      for(s in OPS){var o=d.ops[s]; if(!o){ok=false;break;} ['staff','fuel','pct','ins','lic','up','own'].forEach(function(f){if(!num(o[f]))ok=false;}); if(o.pct>=1)ok=false;}
+      var pm=/^(\d{4})-(\d{2})$/.exec(d.priced||''); if(!pm)ok=false;
+      if(!ok)return;
+      for(k in ST)ST[k]=d.st[k];
+      for(s in OPS){['staff','fuel','pct','ins','lic','up','own'].forEach(function(f){OPS[s][f]=d.ops[s][f];});}
+      BASE_Y=+pm[1]; BASE_M=+pm[2]; PRICED=MONTHS[BASE_M-1]+' '+BASE_Y; setMonths();
+      if(months===0)applied=false;
+      rebase(); show(applied);
+    }).catch(function(){});
+  }catch(e){}
 })();
 </script>
 

@@ -1,0 +1,44 @@
+{
+ "priced": "2026-12",
+ "note": "Published costs for the investor room. Written by the founders' board; the page reads it on load.",
+ "st": {
+  "truck": 45000,
+  "deck": 102485,
+  "labor": 80255,
+  "interior": 45546,
+  "pickup": 24398,
+  "eng": 10695,
+  "wc": 10000,
+  "bareq": 8000,
+  "lic": 5000
+ },
+ "ops": {
+  "B": {
+   "staff": 510,
+   "fuel": 205,
+   "pct": 0.14,
+   "ins": 6000,
+   "lic": 1500,
+   "up": 9750,
+   "own": 30000
+  },
+  "C": {
+   "staff": 560,
+   "fuel": 205,
+   "pct": 0.13,
+   "ins": 6000,
+   "lic": 1500,
+   "up": 9750,
+   "own": 45000
+  },
+  "D": {
+   "staff": 610,
+   "fuel": 225,
+   "pct": 0.12,
+   "ins": 7200,
+   "lic": 1500,
+   "up": 10750,
+   "own": 60000
+  }
+ }
+}

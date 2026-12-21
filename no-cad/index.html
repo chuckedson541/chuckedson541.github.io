@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A 3D Model Without CAD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How we used AI (Claude) to design and 3D-print a 1:25 bar truck without a CAD program.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: shop-drawing feel. One narrow reading column, wide media bands, specs set like dimension callouts. */
+:root{
+  --bg:#EEF1EC; --panel:#E2E7E0; --ink:#17201C; --muted:#4D5A53; --line:#C7D0C8;
+  --forest:#2E5A47; --cedar:#B4632A; --cedar-ink:#8E4A1C; --onaccent:#FFFFFF; --steel:#6E8A9A; --sand:#CDB98E;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1120px; --read:68ch;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --steel:#8FAFC2; --sand:#BFA978; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --steel:#8FAFC2; --sand:#BFA978; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--cedar-ink)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cedar);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-stretch:75%;line-height:1.02;letter-spacing:-.005em;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,8.2vw,96px);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,54px);font-weight:800;text-transform:uppercase}
+h3{font-size:26px;font-weight:700;font-stretch:85%}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:var(--read)}
+
+
+header{padding-block:28px 8px}
+h1{font-size:clamp(40px,9vw,72px)}
+.steps{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:var(--read)}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--onaccent);font-family:var(--display);font-size:18px}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 18px;border-radius:8px;background:var(--cedar);color:var(--onaccent);font-weight:700;text-decoration:none}
+.pages{display:grid;gap:22px;padding-block:28px 48px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:10px 14px;font-size:15px;color:var(--muted)}
+.zoom{font-size:14px;color:var(--muted);margin-top:10px}
+footer{padding-block:0 40px;font-size:14px;color:var(--muted)}
+
+.plan{margin:26px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.plan svg{display:block;width:100%;min-width:560px;height:auto}
+.plan .shell{fill:var(--steel);opacity:.35}.plan .floor{fill:var(--bg)}
+.plan .fix{fill:var(--line)}.plan .fixt{fill:var(--muted);font:600 13px var(--mono);text-anchor:middle}
+.plan .shelf{stroke:var(--cedar-ink);stroke-width:4;stroke-dasharray:6 4}
+.plan .z{fill:var(--sand);opacity:.85;stroke:var(--cedar-ink);stroke-width:1.5}.plan .z2{fill:var(--cedar);opacity:.9}.plan .z3{fill:var(--steel);opacity:.55;stroke:var(--ink);stroke-dasharray:5 3}
+.plan .t{font:600 13px var(--body);text-anchor:middle;fill:var(--ink)}.plan .z2t{fill:var(--onaccent)}
+.plan .nb{fill:var(--forest)}.plan .nt{font:700 15px var(--display);fill:var(--onaccent);text-anchor:middle}
+.plan .lab{font:500 12px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+.load{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:18px;max-width:var(--read)}
+.load li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.load b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--onaccent);font-family:var(--display);font-size:18px}
+.load h3{font-size:22px;margin-bottom:4px}
+.note{margin-top:22px;max-width:var(--read);padding:14px 16px;border-left:4px solid var(--cedar);background:var(--panel);border-radius:0 8px 8px 0;font-size:16px}
+.check{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.check th,.check td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.check th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tw{overflow-x:auto;max-width:var(--read)}
+h2.sec{font-size:clamp(28px,4vw,40px);margin-top:44px}
+.hero{margin-top:26px;max-width:760px}.stepfig{margin-top:12px;max-width:520px}
+.photos{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding-block:22px 10px}
+
+.talk{display:grid;gap:26px;padding-block:28px 48px}
+figure video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+figcaption h3{margin-bottom:6px;color:var(--ink)}
+figcaption p{max-width:var(--read)}
+figcaption .links{margin-top:8px;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.stats b{color:var(--ink);font-family:var(--display);font-size:22px;font-stretch:85%}
+</style>
+<div class="wrap">
+<header>
+<p class="eyebrow">Edson Bar Truck · a talk</p>
+<h1>A 3D model without CAD</h1>
+<p class="lede">How we used AI (Claude) to design, 3D-print and plan a 1:25 bar truck by describing it in plain English. No CAD program, ever.</p>
+<p class="stats"><span><b>167</b> parts</span><span><b>399</b> pieces</span><span><b>65</b> print files</span><span><b>157</b>-page booklet</span><span><b>0</b> CAD files</span></p>
+<a class="dl" href="A-3D-Model-Without-CAD.pdf">Download the slides (PDF)</a>
+</header>
+<main class="talk">
+<figure id="s1"><img src="s-01.jpg" alt="Title: A 3D Model Without CAD" width="1600" height="900" loading="eager"><figcaption><p>This talk is about one idea: you can design a detailed 3D model, and print it, without ever opening a CAD program. We did it by talking to an AI, Claude. Our project is a model of my son Max&#x27;s idea, a moving truck that opens into a bar.</p></figcaption></figure>
+<figure id="s2"><img src="s-02.jpg" alt="Real truck bars on Instagram" width="1600" height="900" loading="eager"><figcaption><p>This is where it started: real trucks that open up into bars. We wanted our own version, and we wanted a model we could hold in our hands. The catch: neither of us knows CAD.</p><p class="links">Watch: <a href="https://www.instagram.com/reel/Db1GQZ1OJtC/" target="_blank" rel="noopener">Example 1</a> · <a href="https://www.instagram.com/reel/DIv5pK9McWi/" target="_blank" rel="noopener">Example 2</a> (Instagram)</p></figcaption></figure>
+<figure id="s3"><img src="s-03.jpg" alt="The usual CAD way compared with what we did" width="1600" height="900" loading="lazy"><figcaption><p>Normally you&#x27;d spend months learning Fusion or SolidWorks, then draw hundreds of parts by hand, and every design change means redrawing. We skipped all of that. We described the truck in words. Claude wrote computer code that builds every part. When we change our minds, we change a sentence, and the whole kit rebuilds itself, including the instructions.</p></figcaption></figure>
+<figure id="s4"><img src="s-04.jpg" alt="The CAD is code: plain words to code to STL to G-code, with a real code excerpt" width="1600" height="900" loading="lazy"><figcaption><p>Here&#x27;s the trick. Instead of drawing in a CAD program, Claude writes a program that builds the parts. This is real code from our kit: one deck leg, built from a few boxes, with a pocket for a magnet. We never type this. We say: put a magnet in the top of each leg so it snaps into its socket. Claude writes the code, checks that parts fit together, and saves STL files, the standard 3D-print format. From there it&#x27;s the normal path: slicer, G-code, printer.</p></figcaption></figure>
+<figure id="s5"><video controls preload="none" playsinline poster="first-video.jpg" src="first-video.mp4"></video><figcaption><h3>Our first video, Nov 1, 2026</h3><p>This is our first video, November 1. No CAD, no animation software. Because the model is code, Claude can render it and animate it: the deck lowering on cables, legs going in, railings, the stairs. We could see whether the idea worked before printing a single part.</p></figcaption></figure>
+<figure id="s6"><img src="s-06.jpg" alt="Talk, look, change your mind, repeat" width="1600" height="900" loading="lazy"><figcaption><p>This loop is the whole method. Describe, look, change your mind. We changed the railings, the roof three times, the bar, added a door. In CAD each of those means redrawing a pile of parts. For us, each was a sentence, and the parts, drawings and videos all rebuilt.</p></figcaption></figure>
+<figure id="s7"><video controls preload="none" playsinline poster="film.jpg" src="../media/hero-open-close.mp4"></video><figcaption><h3>The model today, in 48 seconds</h3><p>Same code, seven weeks later. Every part you see moving here is the same part we print. The truck drives in, a small crew sets it up, it becomes a bar and a stage, then packs up and drives off.</p></figcaption></figure>
+<figure id="s8"><img src="s-08.jpg" alt="The kit by the numbers" width="1600" height="900" loading="lazy"><figcaption><p>Here&#x27;s what came out of those conversations. 167 different parts, 399 pieces to print, 65 print files, 30 build steps and a 157-page instruction booklet. About 9,000 lines of code, all written by Claude. There is no CAD file anywhere in this project.</p></figcaption></figure>
+<figure id="s9"><img src="s-09.jpg" alt="Six complex parts rendered from their STL files" width="1600" height="900" loading="lazy"><figcaption><p>Some of these parts are genuinely hard. The cab is two halves with over 11,000 triangles each, printed flat and glued together. The wheels split like a bagel so they print without supports. The folding deck is almost the full length of the print bed, with hinge knuckles sized for a 1 mm brass pin. A 20 mm glass rack with 16 cells. A door with a working hinge. These are renders straight from the STL files.</p></figcaption></figure>
+<figure id="s10"><img src="s-10.jpg" alt="Two print plates laid out for the printer" width="1600" height="900" loading="lazy"><figcaption><p>Claude also arranges the parts for the printer, following rules I gave it once: one filament color per plate, one build step per plate, tall thin parts laid flat, and show faces down so the textured sheet patterns them. Every file is named by step and part number.</p></figcaption></figure>
+<figure id="s11"><img src="s-11.jpg" alt="G-code toolpaths and the color-change lines" width="1600" height="900" loading="lazy"><figcaption><p>Claude goes all the way down to G-code, the printer&#x27;s own instructions. On the left are two layers of a QR-code plaque: the white base, then the first black layer. On the right are lines Claude added to every color change: fan off, a longer heater timeout, a cooler temperature for the black, and an extra purge so no white is left in the nozzle. I&#x27;ll tell you why in a second.</p></figcaption></figure>
+<figure id="s12"><img src="s-12.jpg" alt="Two pages from the instruction booklet" width="1600" height="900" loading="lazy"><figcaption><p>And the instructions. 157 pages, like a store-bought model kit: numbered callouts, glue or no-glue, drill sizes, and a short video for each step. They&#x27;re drawn from the same code, so when a part changes, its pages change with it.</p></figcaption></figure>
+<figure id="s13"><img src="s-13.jpg" alt="A failed print became a rule" width="1600" height="900" loading="lazy"><figcaption><p>Here&#x27;s why. My two-color prints kept failing with this preheat error, right at the color change. I sent Claude a photo of the screen. It read the G-code and found the fan blowing on the nozzle while the printer sat waiting for me to swap spools. It rewrote the color change, and now that fix goes on every print I make, on any project.</p></figcaption></figure>
+<figure id="s14"><img src="s-14.jpg" alt="Photos of the printed model" width="1600" height="900" loading="lazy"><figcaption><p>And here it is, real. The printed bar inside the model, with the sinks, bottle shelves and sign. On the right, mid-assembly on my cutting mat, with one of the glue jigs Claude designed to hold parts square while the glue sets.</p></figcaption></figure>
+<figure id="s15"><img src="s-15.jpg" alt="The packed model and the pack-up map" width="1600" height="900" loading="lazy"><figcaption><p>The model pays for itself. Everything, the deck platforms, railings, legs and stairs, has to pack inside the truck to travel. The plan on paper no longer fit, so I packed the printed model by hand, sent photos, and Claude turned them into this pack-up map, which we&#x27;ll use on the real truck. Next step: buy a used moving truck and build it for real.</p></figcaption></figure>
+<figure id="s16"><img src="s-16.jpg" alt="Six tips for making a model without CAD" width="1600" height="900" loading="lazy"><figcaption><p>If you want to try this: describe it like you&#x27;d describe it to a builder, with sizes and how it moves. Always ask for a picture before anything prints. Tell it your printer and your rules: bed size, colors, how you like parts laid out. Print a small fit-test part first. Say your rules once and it keeps them. And stay the approver.</p></figcaption></figure>
+<figure id="s17"><img src="s-17.jpg" alt="Thank you and a QR code to edsonbartruck.com" width="1600" height="900" loading="lazy"><figcaption><p>Scan the code to see the website, the film and the 3D model.</p></figcaption></figure>
+</main>
+<footer><p>Chuck Edson · the idea is Max Edson's · built with Claude, by Anthropic · edsonbartruck.com</p></footer>
+</div>
+</body></html>

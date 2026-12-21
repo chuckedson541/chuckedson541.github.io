@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pack-Up Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Where everything rides in the bar truck for travel: a one-page map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: shop-drawing feel. One narrow reading column, wide media bands, specs set like dimension callouts. */
+:root{
+  --bg:#EEF1EC; --panel:#E2E7E0; --ink:#17201C; --muted:#4D5A53; --line:#C7D0C8;
+  --forest:#2E5A47; --cedar:#B4632A; --cedar-ink:#8E4A1C; --onaccent:#FFFFFF; --steel:#6E8A9A; --sand:#CDB98E;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1120px; --read:68ch;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --steel:#8FAFC2; --sand:#BFA978; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --steel:#8FAFC2; --sand:#BFA978; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--cedar-ink)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--cedar);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-stretch:75%;line-height:1.02;letter-spacing:-.005em;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,8.2vw,96px);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,54px);font-weight:800;text-transform:uppercase}
+h3{font-size:26px;font-weight:700;font-stretch:85%}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:var(--read)}
+
+
+header{padding-block:28px 8px}
+h1{font-size:clamp(40px,9vw,72px)}
+.steps{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:var(--read)}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--onaccent);font-family:var(--display);font-size:18px}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 18px;border-radius:8px;background:var(--cedar);color:var(--onaccent);font-weight:700;text-decoration:none}
+.pages{display:grid;gap:22px;padding-block:28px 48px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:10px 14px;font-size:15px;color:var(--muted)}
+.zoom{font-size:14px;color:var(--muted);margin-top:10px}
+footer{padding-block:0 40px;font-size:14px;color:var(--muted)}
+
+.plan{margin:26px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.plan svg{display:block;width:100%;min-width:560px;height:auto}
+.plan .shell{fill:var(--steel);opacity:.35}.plan .floor{fill:var(--bg)}
+.plan .fix{fill:var(--line)}.plan .fixt{fill:var(--muted);font:600 13px var(--mono);text-anchor:middle}
+.plan .shelf{stroke:var(--cedar-ink);stroke-width:4;stroke-dasharray:6 4}
+.plan .z{fill:var(--sand);opacity:.85;stroke:var(--cedar-ink);stroke-width:1.5}.plan .z2{fill:var(--cedar);opacity:.9}.plan .z3{fill:var(--steel);opacity:.55;stroke:var(--ink);stroke-dasharray:5 3}
+.plan .t{font:600 13px var(--body);text-anchor:middle;fill:var(--ink)}.plan .z2t{fill:var(--onaccent)}
+.plan .nb{fill:var(--forest)}.plan .nt{font:700 15px var(--display);fill:var(--onaccent);text-anchor:middle}
+.plan .lab{font:500 12px var(--mono);letter-spacing:.06em;fill:var(--muted)}
+.load{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:18px;max-width:var(--read)}
+.load li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.load b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--onaccent);font-family:var(--display);font-size:18px}
+.load h3{font-size:22px;margin-bottom:4px}
+.note{margin-top:22px;max-width:var(--read);padding:14px 16px;border-left:4px solid var(--cedar);background:var(--panel);border-radius:0 8px 8px 0;font-size:16px}
+.check{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.check th,.check td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.check th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tw{overflow-x:auto;max-width:var(--read)}
+h2.sec{font-size:clamp(28px,4vw,40px);margin-top:44px}
+.hero{margin-top:26px;max-width:760px}.stepfig{margin-top:12px;max-width:520px}
+.photos{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding-block:22px 10px}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Edson Bar Truck · travel</p>
+  <h1>Pack-up map</h1>
+  <p class="lede" style="margin-top:12px">Where everything rides for travel: the box from above, rear door on the left, cab on the right.</p>
+  <a class="dl" href="Pack-Up-Map.pdf">Open the printable map (PDF)</a>
+  <p class="zoom">Tip: tap the map to open it full size, then pinch to zoom.</p>
+</header>
+<main class="pages">
+  <figure><a href="Pack-Up-Map.png"><img src="Pack-Up-Map.png" alt="Pack-up map of the truck from above. Rear door on the left, cab on the right, street side at the top. At the rear: 10 platforms stacked flat, J on the bottom and A on top, with the sail posts and roof legs on top, and the leg tote with 13 legs by the rear door on the curb side. Behind the bar: the cooler strapped to the wall on the rear counter, the 2 stairs under the bottle shelves (first in), and the 17 railings with the 4 stair handrails. At the cab end: 2 leg carts with 30 legs each, and the glass racks. The bar, sinks and glasswasher stay put." width="1760" height="896"></a></figure>
+</main>
+<footer>Edson Bar Truck · <a href="../">edsonbartruck.com</a> · <a href="../deck-map/">deck map</a> · updated Dec 21, 2026</footer>
+</div>

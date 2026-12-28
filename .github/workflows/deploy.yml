@@ -32,3 +32,56 @@ jobs:
         with: { path: _site }
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # Dec 28: the same site is also published to Cloudflare (Worker "edsonbartruck"), this time
+  # WITH the investor room, which now lives in the private project
+  # chuckedson541/edsonbartruck-investors (same branch names). On Cloudflare the investor room is
+  # locked by Cloudflare Access (one-time code sign-in, founder-approved list). The Worker has no
+  # public address until edsonbartruck.com is attached to it in the Cloudflare dashboard.
+  cloudflare:
+    runs-on: ubuntu-latest
+    env:
+      INV_REPO: chuckedson541/edsonbartruck-investors
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: ga }
+      - uses: actions/checkout@v4
+        with: { ref: uat, path: uat }
+      - uses: actions/checkout@v4
+        with: { ref: beta, path: beta }
+      - name: Pull the investor room from the private project
+        env:
+          TOKEN: ${{ secrets.INVESTORS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          for br in main uat beta; do
+            git clone -q --depth 1 -b "$br" "https://x-access-token:${TOKEN}@github.com/${INV_REPO}.git" "inv-$br"
+            rm -rf "inv-$br/.git" "inv-$br/README.md"
+          done
+      - name: Put the site together
+        run: |
+          set -euo pipefail
+          bash ga/.github/scripts/assemble.sh
+          # the investor room comes from the private project, never from the public one
+          find _site -maxdepth 2 -type d \( -name 'investors-541' -o -name 'investors-15349ddb' \) -prune -exec rm -rf {} +
+          cp -a inv-main/. _site/
+          cp -a inv-uat/. _site/uat/
+          cp -a inv-beta/. _site/beta/
+          rm -f _site/CNAME _site/uat/CNAME _site/beta/CNAME
+          cat > wrangler.jsonc <<'JSON'
+          {
+            "name": "edsonbartruck",
+            "compatibility_date": "2026-12-01",
+            "workers_dev": false,
+            "preview_urls": false,
+            "assets": { "directory": "./_site", "not_found_handling": "404-page" }
+          }
+          JSON
+          echo "Site has $(find _site -type f | wc -l) files, investor room included."
+      - name: Publish to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: f1f00f0193ba13efaa94e7bf68d14d53
+          wranglerVersion: "4"
+          command: deploy

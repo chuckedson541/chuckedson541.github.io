@@ -383,12 +383,12 @@ for(let i=0;i<4;i++)panel(XR+i*4.5,ZOUT-0.1,XR+(i+1)*4.5-0.05,ZOUT-0.1,'curb sid
  for(let i=0;i<4;i++)panel(XR+0.1,z0+i*L,XR+0.1,z0+(i+1)*L-0.05,'rear edge');}                         // 4 x ~4.4 ft, stair opening at the corner
 for(let i=0;i<3;i++)panel(XR+i*5,-DW/2+0.1,XR+(i+1)*5-0.05,-DW/2+0.1,'street side of the rear deck');  // 3 x 5 ft
 
-// ---------- folding stair at the rear end, outer corner (44 in clear) ----------
+// ---------- fixed stair at the rear end, outer corner (44 in clear); nothing folds ----------
 const stairBase=new THREE.Group(); stairBase.position.x=XR-X0; scene.add(stairBase);   // stair hooks on the rear deck's outer corner
 const stairPivot=new THREE.Group(); stairPivot.position.set(X0,FLOOR,0); stairBase.add(stairPivot);
 const stair=new THREE.Group(); stair.position.set(-X0,-FLOOR,0); stairPivot.add(stair);
 const RISE=6.86/12, RUN=11/12, NT=6, SW=44/12, SZ0=ZOUT-0.25-SW, SZ1=ZOUT-0.25;
-const treads=[];                                    // each tread pivots at its back edge (parallelogram stair)
+const treads=[];                                    // treads are fixed level between the stringers
 for(let i=1;i<=NT;i++){
   const x1=X0-(i-1)*RUN, y=DECK-i*RISE;
   const tg=new THREE.Group(); tg.position.set(x1,y-0.06,(SZ0+SZ1)/2); stair.add(tg); treads.push(tg);
@@ -410,7 +410,7 @@ const sRails=new THREE.Group(); stair.add(sRails);   // removable side guard pan
   box(0.5,0.08,0.5,legMat,sx1+0.2,0.04,z,stair);  // leveling foot
 });
 function setStair(lift,fold,railsUp){
-  // lift 0 = folded package lying flat on the ground beside the rear corner; 1 = hooked on the deck
+  // lift 0 = stair lying on the ground beside the rear corner, just carried out of the truck; 1 = hooked on the deck
   stairPivot.position.set(X0-0.6+0.6*lift, 0.62+(FLOOR-0.62)*lift, 0);
   stairPivot.rotation.z=-sA*(1-lift);
   treads.forEach(tg=>tg.rotation.z=fold*sA);
@@ -575,7 +575,7 @@ function pose(s){
   $('rReach').textContent=ftin(Math.max(Hz,Ez)-4);
   $('rTension').textContent=showC?`≈ ${Math.round(Tn/10)*10} lb`:'– (unpinned)';
   $('rEdge').textContent=open?'On jacks, cranked down':closed?'Latched, jacks stowed':rolling?'Rolling on wheels':'Hanging, jacks folded';
-  $('stageText').textContent=open?'Open. Legs set, cables stowed, rail panels pinned in and the folding stair hooked on at the rear corner.'
+  $('stageText').textContent=open?'Open. Legs set, cables stowed, rail panels pinned in and the stair hooked on at the rear corner.'
     :closed?'Closed and latched for travel. The folded deck sits in a 10 in pocket, flush with the box sides; the three roof tiers ride under the ceiling, and the 10 platforms travel stacked inside the rear door.'
     :rolling?'Middle hinge on the cables. Outer edge rolls on the wheeled jacks at floor height.'
     :'Wheels off the ground. Outer leaf hangs from the middle hinge; guide it with a tag line.';
@@ -601,7 +601,7 @@ function update(t){
   const sq=Math.min(1,(t-P_SAIL)/(1-P_SAIL));   // stair phase 0..1
   stairPivot.visible=sq>0;
   const lift=ease((sq-0.08)/0.30);                    // carried in flat, hooked on
-  const fold=1-ease((sq-0.42)/0.20);                  // treads swing level: stair unfolds
+  const fold=0;                                       // fixed stair: the treads never move
   const railsUp=1-ease((sq-0.66)/0.30);               // side panels drop in last
   setStair(lift,fold,railsUp);
   const rq=Math.min(1,Math.max(0,(t-P_LEGS)/(P_ROOF-P_LEGS)));
@@ -616,8 +616,8 @@ function update(t){
   if(t>=0.999)msg='Ready to serve: side deck under the sliding roof, rear deck under the shade sails, cable rails all the way around, stair at the far rear corner.';
   else if(t>P_RAIL&&t<=P_SAIL)msg=sr<0.4?'Shade sails: stand the four posts in their sockets and guy each one to a ground stake.':'Shade sails: clip the corners to the posts and the two eyes on the truck, then tension them.';
   else if(t>P_SAIL&&sq>=0.64)msg='Stair handrails: the two side panels drop into sockets on the stringers and pin. They come off first at teardown.';
-  else if(t>P_SAIL&&sq>=0.4)msg='Folding stair: the treads pivot level as the stair unfolds onto its feet. Reverse it and they fold back into line with the stringers.';
-  else if(t>P_SAIL)msg='Folding stair, folded flat (about 8 in thick): carried over and hooked onto the catch bar at the rear deck\'s outer corner.';
+  else if(t>P_SAIL&&sq>=0.4)msg='Stair set: a fixed stair, nothing folds. Its top hooks sit on the catch bar and it stands on two leveling feet.';
+  else if(t>P_SAIL)msg='Stair: carried out of the truck (both stairs ride side by side against the wall under the bottle shelves) and hooked onto the catch bar at the rear deck\'s outer corner.';
   else if(active>=0)msg=`Rail panel ${active+1} of ${panels.length}, ${panels[active].where}: lower the posts into the deck sockets and drop in the lock pins.`;
   else if(t>P_PLAT)msg='Next rail panel.';
   else if(pAct>=0)msg=`Floating platform ${pAct+1} of 10: carry it out the rear door, set it on its four screw-jack legs and pin it to its neighbors.`;

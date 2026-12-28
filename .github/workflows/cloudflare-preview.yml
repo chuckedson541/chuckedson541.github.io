@@ -5,7 +5,7 @@
 #      chuckedson541/edsonbartruck-investors (same branch names). Never overwrites.
 #   2. Build the whole site the same way the GitHub Pages deploy does, pull the
 #      investor room from the private project, and publish a PREVIEW to Cloudflare
-#      at edsonbartruck-preview.<account>.workers.dev. The preview leaves the
+#      at https://preview.edsonbartruck.com. The preview leaves the
 #      investor room OUT, so nothing private is published before the lock is on.
 # The real site (GitHub Pages at edsonbartruck.com) is not touched by this.
 name: Cloudflare preview (testing the move)
@@ -81,9 +81,23 @@ jobs:
           find _site -maxdepth 2 -type d \( -name 'investors-541' -o -name 'investors-15349ddb' \) -prune -exec rm -rf {} +
           rm -f _site/CNAME _site/uat/CNAME _site/beta/CNAME
           echo "Preview has $(find _site -type f | wc -l) files and no investor room."
-      - name: Publish to Cloudflare (preview address)
+      - name: Cloudflare settings for the preview
+        # The address (preview.edsonbartruck.com) is attached in the Cloudflare dashboard;
+        # no workers.dev address is used.
+        run: |
+          cat > wrangler.jsonc <<'JSON'
+          {
+            "name": "edsonbartruck-preview",
+            "compatibility_date": "2026-12-01",
+            "workers_dev": false,
+            "preview_urls": false,
+            "assets": { "directory": "./_site", "not_found_handling": "404-page" }
+          }
+          JSON
+      - name: Publish to Cloudflare (https://preview.edsonbartruck.com)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --name edsonbartruck-preview --assets _site --compatibility-date 2026-12-01
+          wranglerVersion: "4"
+          command: deploy

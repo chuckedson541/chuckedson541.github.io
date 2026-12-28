@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Engineering Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Mobile bar truck: design basis and scope for an engineering quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;
+  --bg:#EEF1EC; --panel:#E2E7E0; --ink:#17201C; --muted:#4D5A53; --line:#C7D0C8;
+  --forest:#2E5A47; --cedar:#B4632A; --cedar-ink:#8E4A1C; --onaccent:#FFFFFF; --steel:#6E8A9A;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1040px; --read:70ch;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --steel:#8FAFC2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --steel:#8FAFC2; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+img{max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--cedar-ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cedar);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-stretch:75%;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,8vw,72px);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;text-transform:uppercase;margin-top:48px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:23px;font-weight:700;font-stretch:85%;margin-top:28px}
+p{margin:10px 0 0;max-width:var(--read)}
+ul,ol{max-width:var(--read);padding-left:22px;margin:10px 0 0}
+li{margin-top:6px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:var(--read);margin-top:14px}
+header{padding-block:32px 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:8px;background:var(--cedar);color:var(--onaccent);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.toc{margin-top:26px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-width:var(--read)}
+.toc ol{margin:6px 0 0;columns:2;column-gap:28px}
+@media (max-width:640px){.toc ol{columns:1}}
+.toc a{color:var(--ink)}
+.tw{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.figs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:18px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
+.note{margin-top:18px;max-width:var(--read);padding:12px 16px;border-left:4px solid var(--cedar);background:var(--panel);border-radius:0 8px 8px 0;font-size:16px}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;margin-top:18px;max-width:var(--read)}
+.phase b.n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--onaccent);font-family:var(--display);font-size:22px}
+.phase h3{margin-top:4px}
+.phase p,.phase ul{margin-top:6px}
+.contact{margin-top:16px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;max-width:var(--read)}
+.contact .v{font-family:var(--mono);font-size:16px;user-select:all}
+footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
+@media print{
+  body{font-size:11pt;background:#fff;color:#000}
+  .actions,.toc{display:none}
+  h2{break-after:avoid;margin-top:24px}
+  figure,tr,.phase{break-inside:avoid}
+  .figs{grid-template-columns:repeat(3,1fr)}
+  figure{max-width:4.6in}
+  h2{border-top:0;padding-top:0}
+  a{color:#000}
+}
+</style></head><body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Request for engineering quote · Rev A · December 28, 2026</p>
+  <h1>Mobile bar truck</h1>
+  <p class="lede">A used 26 ft box truck converted into a mobile bar, with a 20 × 15 ft fold-down side deck, a wraparound rear deck on removable platforms, cable railings, two stairs, a sliding solar roof and shade sails. We are looking for an Oregon-registered professional engineer to review it, stamp the design, and witness a load test.</p>
+  <div class="meta"><span>Owner: Max Edson</span><span>Base: Eugene, Oregon</span><span>Status: concept design, truck not yet bought</span></div>
+  <div class="actions"><a class="btn" href="Bar-Truck-Engineering-Brief.pdf">Download PDF</a><a class="btn alt" href="../sims/wraparound.html">Open the 3D model</a></div>
+  <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
+    <li><a href="#scope">What we're asking you to quote</a></li>
+    <li><a href="#basis">Design basis</a></li>
+    <li><a href="#truck">Truck and body changes</a></li>
+    <li><a href="#side">Side deck</a></li>
+    <li><a href="#rear">Rear door and rear deck</a></li>
+    <li><a href="#rails">Railings</a></li>
+    <li><a href="#stairs">Stairs</a></li>
+    <li><a href="#roof">Sliding solar roof</a></li>
+    <li><a href="#sails">Shade sails</a></li>
+    <li><a href="#weight">Weight and equipment</a></li>
+    <li><a href="#checks">Our preliminary checks</a></li>
+    <li><a href="#questions">Questions for you</a></li>
+    <li><a href="#files">Files we can send</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol></nav>
+</header>
+
+<div class="figs">
+  <figure><img src="../img/hero-open.jpg" alt="Rendering of the box truck with the side deck open, the sliding roof out and the rear deck set up"><figcaption>Open for an event (concept rendering)</figcaption></figure>
+  <figure><img src="../img/layout-top-down.jpg" alt="Top-down rendering of the truck, the side deck and the wraparound rear deck"><figcaption>Top view: side deck and wraparound rear deck</figcaption></figure>
+  <figure><img src="../img/closed.jpg" alt="Rendering of the truck closed for travel, the deck folded flush with the box side"><figcaption>Closed for travel</figcaption></figure>
+</div>
+
+<h2 id="scope">1. What we're asking you to quote</h2>
+<p>Please price each phase separately, with your hourly rate for anything outside the fixed prices. We'd like to start with Phase 1 now. Phases 2 to 4 follow once the truck is bought, likely several months to a year or more out, depending on funding.</p>
+
+<div class="phase"><b class="n">1</b><div><h3>Feasibility review (now)</h3>
+<p>A short desk review of this brief and our hand checks, before we raise money or buy a truck. We expect about 4 to 6 hours.</p>
+<ul><li>A go/no-go on the concept, and the main risks you see.</li>
+<li>Which design loads and codes you would use (see <a href="#questions">questions</a>).</li>
+<li>What to check on a used truck before we buy it, so the body and frame can take the deck loads.</li>
+<li>A short written summary we can show investors.</li></ul></div></div>
+
+<div class="phase"><b class="n">2</b><div><h3>Full design and stamped drawings (after the truck is bought)</h3>
+<p>Design of the deck, hinge, legs and bracing, rear deck and platforms, railings, stairs, roof, sail posts and the seam latches, and how each one attaches to the actual truck body and frame. Stamped drawings a welding shop can quote and build from. The winch, cables and hinge may need mechanical review as well as structural.</p></div></div>
+
+<div class="phase"><b class="n">3</b><div><h3>Checks during the build</h3>
+<p>Review of any change from the stamped drawings before it is built. We have budgeted about 10 hours.</p></div></div>
+
+<div class="phase"><b class="n">4</b><div><h3>Load test, site visit and letter (before the first event)</h3>
+<ul><li>A witnessed load test: one platform at the design load and one rail post at 2.5 times the 200 lb guard load (500 lb), or whatever test you prefer.</li>
+<li>A site visit at the first full setup.</li>
+<li>Review of our written setup steps, weather limits and daily checklist (about 2 hours).</li>
+<li>A letter we can give to insurers, venues and fire marshals.</li></ul></div></div>
+
+<p>With your quote, please include: your Oregon PE registration, whether your firm covers both structural and mechanical work, your professional liability insurance, and how soon you could start Phase 1.</p>
+
+<h2 id="basis">2. Design basis</h2>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>What we've assumed</th></tr></thead>
+<tbody>
+<tr><td>Vehicle</td><td>Used 26 ft box truck with an aluminum body (Penske, U-Haul or similar), manufacturer's GVWR 26,000 lb or less so no CDL is needed. Older truck (about 2008 to 2016), bought in Oregon. Model not chosen yet.</td></tr>
+<tr><td>Payload</td><td>About 10,000 lb typical (GVWR minus weighed empty truck); we will weigh the truck we buy.</td></tr>
+<tr><td>Loaded weight on the truck</td><td>About 9,500 lb of build, equipment and gear on the truck, about 470 lb under a 10,000 lb payload. Chairs, tables, ice and drinks ride in a separate support pickup truck.</td></tr>
+<tr><td>Deck live load</td><td>100 psf over all guest areas (IBC assembly platform). Please tell us if you'd design for more (some cities ask 150 psf for stages).</td></tr>
+<tr><td>Guards</td><td>42 in high; 200 lb concentrated load at the top in any direction; infill 50 lb on 1 sq ft; no opening that passes a 4 in sphere.</td></tr>
+<tr><td>Occupancy</td><td>136 people standing (5 sq ft each, net guest area about 684 sq ft); 94 in a catered layout. Staff included.</td></tr>
+<tr><td>Exits</td><td>Two 44 in stairs on opposite ends of the deck (one stair would cap the deck at 49 people).</td></tr>
+<tr><td>Sites</td><td>Lawns, fields, parking lots and ski or golf venues: uneven ground. We assumed clay or silt at the IBC presumptive 1,500 psf bearing and size ground pads from that.</td></tr>
+<tr><td>Weather</td><td>Western Oregon, outdoor events. The roof and sails would be closed or taken down above a wind speed you set; we have no wind design yet.</td></tr>
+<tr><td>Use</td><td>Set up and taken down for each event (about 15 to 30 event days a year), then driven on public roads. Nobody on the deck while it is folded or moving.</td></tr>
+<tr><td>Materials</td><td>6061-T6 aluminum tube and plate (welded by a shop), 316 stainless cable and hardware, aluminum honeycomb floor panels, western red cedar floor inserts and drink rails, carbon fiber tube for the roof beams, rafters, roof legs and sail posts (bolted or bonded, never welded, isolated from the aluminum).</td></tr>
+</tbody></table></div>
+
+<h2 id="truck">3. Truck and body changes</h2>
+<ul>
+<li>A section of the curb-side wall, about 20 ft long × 7 ft 7 in high, is removed to make the deck opening (about 300 lb of skin and posts off the truck).</li>
+<li>New header beam over the opening: 4 × 6 × 3/8 in aluminum tube, 20 ft. New end posts at each side of the opening: 4 × 4 × 1/4 in, about 8 ft.</li>
+<li>The floor along the opening is cut back 10 in and replaced by a recessed floor edge beam (3 × 6 × 1/4 in) and a floor hinge rail (4 × 4 × 3/8 in angle) the deck hinges on.</li>
+<li>The roll-up rear door is removed. A hinged drop-down door at the rear sill becomes part of the rear deck.</li>
+<li>From our hand check: with a full crowd on the inner leaf, about 8,200 lb goes into the truck along the side hinge line, and about 3,200 lb into the rear sill hinges. How those loads get into the body and frame is our biggest open question.</li>
+<li>Also mounted to the truck: a battery box under the frame (about 500 lb with the battery and inverter), a gray water tank under the truck, and a propane tankless water heater on the front of the box above the cab.</li>
+</ul>
+
+<h2 id="side">4. Side deck</h2>
+<div class="figs">
+  <figure><img src="../img/deckdown.jpg" alt="Rendering of the side deck lowered, with legs set"><figcaption>Side deck lowered</figcaption></figure>
+  <figure><img src="../img/roof.jpg" alt="Rendering of the three-tier sliding roof out over the side deck"><figcaption>Sliding roof over the side deck</figcaption></figure>
+</div>
+<ul>
+<li>20 ft long × 15 ft deep when open, in two leaves of about 7 ft 6 in each. Hinged to the truck floor, with a second hinge along the middle so it folds in half.</li>
+<li>Inner leaf: cedar floor boards set flush inside aluminum frames. Outer leaf: 1 in aluminum honeycomb panel (this face is outside when the deck is closed).</li>
+<li>Edge rails 2 × 4 × 1/4 in; joists 2 × 4 × 1/8 in at 12 in on center, about 7 ft 4 in span.</li>
+<li>Middle hinge: the pin sits 1-1/4 in below the leaf undersides on 2 in knuckles so the leaves fold flat. Legs carry the crowd load, not the hinge pins.</li>
+<li>Legs: along the middle hinge line every 5 ft (steel screw jack and 2 × 2 × 1/4 in column, about 4,500 lb each at 100 psf), and along the outer edge every 5 ft (5,000 lb rated swivel jacks, about 2,260 lb each). Ground pads under every leg.</li>
+<li>Raised and lowered by an electric winch with removable cables attached at the middle hinge, so the deck folds as it lifts. Closed, the folded deck sits in a 10 in pocket flush with the box side and is held by locking pins reached only from inside.</li>
+</ul>
+
+<h2 id="rear">5. Rear door and rear deck</h2>
+<figure style="margin-top:18px;max-width:760px"><img src="../img/platforms.jpg" alt="Rendering of the rear deck platforms on their legs, wrapping around the back corner"><figcaption>Rear deck platforms</figcaption></figure>
+<ul>
+<li>The drop-down rear door (joists 2 × 4 × 1/8 in at 12 in, with a middle leg under each side rail) plus 10 modular platforms make a wraparound L: about 15 × 21 ft 10 in behind the truck plus a 3 × 14 ft strip along the side.</li>
+<li>Platforms: 2 × 2 × 1/8 in aluminum frames and joists at 12 in, cedar floor inserts, 6 legs each.</li>
+<li>60 fold-flat legs: 2 × 2 × 1/8 in sliding tubes that telescope in 1/2 in steps, each on a 5,000 lb swivel leveling foot for uneven ground.</li>
+<li>Sway bracing: 6 folding knee braces (16 × 16 in) per platform in the long direction and 2 clip-on cross braces in the short direction.</li>
+<li>Seams: 53 custom stainless over-center draw latches at 24 in maximum spacing, with 2 tapered dowels per seam to keep the floors flush.</li>
+</ul>
+
+<h2 id="rails">6. Railings</h2>
+<ul>
+<li>17 removable cable-rail panels around all open edges, 42 in high.</li>
+<li>Posts 2 × 2 × 1/8 in (aluminum, or carbon fiber with aluminum plugs), pinned into 2-1/2 × 2-1/2 × 3/16 in sleeves welded to the deck edge rails.</li>
+<li>Infill: 1/8 in 316 stainless cable at 3 in spacing, tensioned against a 2 × 2 × 1/8 in top rail; a cedar drink rail sits on the top rail.</li>
+</ul>
+
+<h2 id="stairs">7. Stairs</h2>
+<ul>
+<li>Two fixed stairs (nothing folds), 44 in clear width, 7 risers of 6-7/8 in, 11 in treads.</li>
+<li>1/4 in aluminum plate stringers, aluminum honeycomb treads with a grit top, removable side guard and handrail panels with cedar handrails.</li>
+<li>The top hooks drop over a catch bar on the deck's end joist; the bottom stands on two leveling feet. About 180 lb each; both travel inside the truck.</li>
+</ul>
+
+<h2 id="roof">8. Sliding solar roof</h2>
+<ul>
+<li>Three telescoping tiers over the side deck, about 19 ft wide × 6 ft 4 in deep each, stowed under the box ceiling and slid out under the header beam.</li>
+<li>Carbon fiber 2 × 4 in beams with bonded aluminum ends, carbon rafters and purlins, an aluminum skin, and 42 flexible solar panels bonded on top.</li>
+<li>8 fold-down legs carry the outer tiers.</li>
+<li>Needs: wind uplift and the wind speed above which the roof must be closed.</li>
+</ul>
+
+<h2 id="sails">9. Shade sails</h2>
+<figure style="margin-top:18px;max-width:760px"><img src="../img/shade.jpg" alt="Rendering of two shade sails over the rear deck on four posts"><figcaption>Shade sails over the rear deck</figcaption></figure>
+<ul>
+<li>Two shade sails over the rear deck on 4 carbon fiber posts, 4 in diameter, with aluminum base plugs that seat in sockets, and guy lines to the ground.</li>
+<li>Needs: post, socket and guy-line loads in wind, and the take-down wind speed.</li>
+</ul>
+
+<h2 id="weight">10. Weight and equipment</h2>
+<ul>
+<li>Loaded weight on the truck: about 9,500 lb (our weight budget is about 470 lb under a 10,000 lb payload). Event gear such as chairs, tables, ice and drinks rides in a separate support pickup truck.</li>
+<li>The deck, rear deck, platforms and legs, railings, roof, sails and stairs make up most of it, roughly 7,000 lb.</li>
+<li>Heaviest single items: battery pack and box under the frame (3 battery modules at about 99 lb each, a 71 lb inverter, an 80 lb sealed box), a 180 lb glasswasher, and the two stairs at about 180 lb each.</li>
+<li>Taken off the truck: the curb-side wall section (about 300 lb), a floor strip (about 60 lb) and the roll-up rear door with its track (about 220 lb).</li>
+<li>Water tanks travel empty; the propane tank travels full.</li>
+</ul>
+<p>These figures come from our materials list. We will weigh the empty truck, and the finished truck loaded, at a truck scale.</p>
+
+<h2 id="checks">11. Our preliminary checks</h2>
+<p>These are our own hand checks for planning. They are not engineering and haven't been reviewed. Aluminum allowables assume 6061-T6.</p>
+<div class="tw"><table>
+<thead><tr><th>Member</th><th>Load</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Side deck joist, 2 × 4 × 1/8 at 12 in, 7 ft 4 in span</td><td>100 psf</td><td>Stress 6,066 psi (limit 21,000); deflection 0.216 in (L/360 = 0.244)</td></tr>
+<tr><td>Middle hinge line beam (two 2 × 4 × 1/4 edge rails), legs at 5 ft</td><td>821 plf</td><td>Stress 4,641 psi</td></tr>
+<tr><td>Middle-line leg</td><td>5 ft of beam</td><td>4,515 lb per leg (5,000 lb jack)</td></tr>
+<tr><td>Outer-edge jack</td><td>5 ft of edge</td><td>2,258 lb per jack (5,000 lb rating)</td></tr>
+<tr><td>Rear door joist, 2 × 4 × 1/8 at 12 in</td><td>100 psf</td><td>Deflection 0.201 in (limit 0.24)</td></tr>
+<tr><td>Platform long rail, 2 × 2 × 1/8, 6 legs</td><td>224 plf</td><td>Stress 9,743 psi; deflection 0.086 in</td></tr>
+<tr><td>Fold-flat platform leg, 28 in below the knee brace (K = 2)</td><td>1,120 lb</td><td>Buckling capacity about 10,600 lb</td></tr>
+<tr><td>Platform sway, 10% of crowd load (439 lb)</td><td>Lateral</td><td>285 lb per knee brace; 265 lb per cross brace</td></tr>
+<tr><td>Seam latch</td><td>Sway transfer</td><td>220 lb per latch (720 lb rated)</td></tr>
+<tr><td>Rail post, 2 × 2 × 1/8, 42 in</td><td>200 lb at top</td><td>Stress 15,224 psi; socket weld 6,748 psi (welded allowable 9,100)</td></tr>
+<tr><td>Ground pads at 1,500 psf soil</td><td>Leg loads</td><td>3.0 sq ft under middle-line legs; 1.5 sq ft at the outer edge; 0.75 sq ft under platform legs</td></tr>
+</tbody></table></div>
+<p class="note">Not checked yet: the truck body and frame taking the hinge-line and sill loads, welded aluminum strength in the heat-affected zones, the hinge pins and knuckles, the winch and cable loads while folding, wind on the roof and sails, and fatigue from repeated setups and road travel.</p>
+
+<h2 id="questions">12. Questions for you</h2>
+<ol>
+<li>Can a used aluminum box-truck body and frame take about 8,200 lb along a 20 ft side hinge line? If not, what would you add (outriggers, a sub-frame, legs at the truck edge)?</li>
+<li>Which code and loads would you design to: 100 or 150 psf, and which guard and wind loads?</li>
+<li>Is welded 6061-T6 right for the deck frames, or would you change alloy or connections?</li>
+<li>Are the fold-flat platform legs, knee braces and seam latches a sound way to brace the rear deck on uneven ground?</li>
+<li>What wind limits would you set for the roof, the shade sails and use of the deck?</li>
+<li>Would you require a structural engineer as well, or a separate mechanical review for the hinge, winch and latches?</li>
+<li>What should we check on a used truck before buying (body type, cross-members, floor, frame, rust)?</li>
+<li>Would Oregon or a city treat the deck as a temporary event structure that needs a permit, and what would they want from you?</li>
+<li>What do you need from us for Phase 2 (truck measurements, CAD formats, a materials list)?</li>
+</ol>
+
+<h2 id="files">13. Files we can send</h2>
+<ul>
+<li>Real-size CAD of the hinge and stair: FreeCAD (STEP export) and OpenSCAD (flat DXF).</li>
+<li>Materials list with the weight budget, weight check, deck load check and people capacity (Excel).</li>
+<li><a href="../sims/wraparound.html">Interactive 3D model</a> of the truck and deck, with the setup sequence.</li>
+<li><a href="../deck-map/">Deck map</a>: where each platform, leg and railing goes during setup. <a href="../pack-up/">Pack-up map</a>: where everything rides for travel.</li>
+<li>A 1:25 scale 3D-printed model of the whole truck, deck and bar.</li>
+</ul>
+
+<h2 id="contact">14. Contact</h2>
+<div class="contact">
+  <p style="margin:0"><b>Max Edson</b>, owner</p>
+  <p style="margin:6px 0 0">Email: <span class="v">maxedson123@gmail.com</span></p>
+  <p style="margin:4px 0 0">Phone or text: <span class="v">541-852-6904</span></p>
+</div>
+</div>
+<footer><div class="wrap">Mobile Bar Truck · engineering brief, Rev A, December 28, 2026. Concept renderings, not shop drawings.</div></footer>
+</body></html>

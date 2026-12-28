@@ -2,7 +2,8 @@
  "priced": "2026-12",
  "note": "Published costs for the investor room. Written by the founders' board; the page reads it on load.",
  "st": {
-  "truck": 45000,
+  "truck": 15000,
+  "rep": 5000,
   "deck": 105283,
   "labor": 80255,
   "interior": 46040,

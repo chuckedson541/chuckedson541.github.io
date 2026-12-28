@@ -35,5 +35,12 @@ jobs:
           [ "$(git rev-parse origin/uat)" = "${{ inputs.sha }}" ] || { echo "::error::UAT has changed since this was requested. Approve the newer run instead."; exit 1; }
       - name: Move UAT to the main site
         run: git push origin "${{ inputs.sha }}:refs/heads/main"
+      - name: Move the private investor room along too (uat -> main)
+        env:
+          TOKEN: ${{ secrets.INVESTORS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone -q --bare "https://x-access-token:${TOKEN}@github.com/chuckedson541/edsonbartruck-investors.git" inv.git
+          git -C inv.git push -q -f origin "refs/heads/uat:refs/heads/main"
       - run: gh workflow run deploy.yml --ref main
         env: { GH_TOKEN: "${{ github.token }}" }

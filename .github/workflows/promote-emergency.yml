@@ -37,5 +37,12 @@ jobs:
           sha=$(git rev-parse origin/beta)
           echo "Reason: ${{ inputs.reason }}"
           git push origin "$sha:refs/heads/uat" "$sha:refs/heads/main"
+      - name: Move the private investor room along too (beta -> uat+main)
+        env:
+          TOKEN: ${{ secrets.INVESTORS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone -q --bare "https://x-access-token:${TOKEN}@github.com/chuckedson541/edsonbartruck-investors.git" inv.git
+          git -C inv.git push -q -f origin "refs/heads/beta:refs/heads/uat"; git -C inv.git push -q -f origin "refs/heads/beta:refs/heads/main"
       - run: gh workflow run deploy.yml --ref main
         env: { GH_TOKEN: "${{ github.token }}" }

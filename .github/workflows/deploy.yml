@@ -1,4 +1,5 @@
-# Builds the whole website from three branches and publishes it:
+# Builds the whole website from three branches and publishes it to Cloudflare
+# (edsonbartruck.com; GitHub Pages was switched off on Dec 28):
 #   main -> the main site (GA, approved)
 #   uat  -> /uat/  (waiting for acceptance)
 #   beta -> /beta/ (testing; every change starts here)
@@ -7,37 +8,13 @@ on:
   workflow_dispatch:   # started by the promotion workflows
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: deploy-cloudflare
   cancel-in-progress: false
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: main, path: ga }
-      - uses: actions/checkout@v4
-        with: { ref: uat, path: uat }
-      - uses: actions/checkout@v4
-        with: { ref: beta, path: beta }
-      - name: Put the three versions together
-        run: bash ga/.github/scripts/assemble.sh
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: _site }
-      - id: deploy
-        uses: actions/deploy-pages@v4
-
-  # Dec 28: the same site is also published to Cloudflare (Worker "edsonbartruck"), this time
-  # WITH the investor room, which now lives in the private project
-  # chuckedson541/edsonbartruck-investors (same branch names). On Cloudflare the investor room is
-  # locked by Cloudflare Access (one-time code sign-in, founder-approved list). The Worker has no
-  # public address until edsonbartruck.com is attached to it in the Cloudflare dashboard.
+  # Published to the Cloudflare Worker "edsonbartruck" (edsonbartruck.com and www). The investor
+  # room lives in the private project chuckedson541/edsonbartruck-investors (same branch names)
+  # and is locked by Cloudflare Access (one-time code sign-in, founder-approved list).
   cloudflare:
     runs-on: ubuntu-latest
     env:

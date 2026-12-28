@@ -37,6 +37,13 @@ jobs:
         with: { fetch-depth: 0 }
       - name: Move this Beta version to UAT
         run: git push origin "${GITHUB_SHA}:refs/heads/uat"
+      - name: Move the private investor room along too (beta -> uat)
+        env:
+          TOKEN: ${{ secrets.INVESTORS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone -q --bare "https://x-access-token:${TOKEN}@github.com/chuckedson541/edsonbartruck-investors.git" inv.git
+          git -C inv.git push -q -f origin "refs/heads/beta:refs/heads/uat"
       - name: Publish, then ask for GA approval
         run: |
           gh workflow run deploy.yml --ref main

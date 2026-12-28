@@ -1,0 +1,89 @@
+# Step 1 of moving the website to Cloudflare (Dec 28).
+# On every change to Beta:
+#   1. The first time only: copy the investor room folders from the three website
+#      branches (main, uat, beta) into the PRIVATE project
+#      chuckedson541/edsonbartruck-investors (same branch names). Never overwrites.
+#   2. Build the whole site the same way the GitHub Pages deploy does, pull the
+#      investor room from the private project, and publish a PREVIEW to Cloudflare
+#      at edsonbartruck-preview.<account>.workers.dev. The preview leaves the
+#      investor room OUT, so nothing private is published before the lock is on.
+# The real site (GitHub Pages at edsonbartruck.com) is not touched by this.
+name: Cloudflare preview (testing the move)
+on:
+  push:
+    branches: [beta]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-preview
+  cancel-in-progress: true
+env:
+  INV_REPO: chuckedson541/edsonbartruck-investors
+  CLOUDFLARE_ACCOUNT_ID: f1f00f0193ba13efaa94e7bf68d14d53
+jobs:
+  seed:
+    name: Copy investor room to the private project (first time only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: ga }
+      - uses: actions/checkout@v4
+        with: { ref: uat, path: uat }
+      - uses: actions/checkout@v4
+        with: { ref: beta, path: beta }
+      - name: Copy any branch the private project doesn't have yet
+        env:
+          TOKEN: ${{ secrets.INVESTORS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -n "$TOKEN" ] || { echo "::error::The INVESTORS_REPO_TOKEN secret is missing."; exit 1; }
+          url="https://x-access-token:${TOKEN}@github.com/${INV_REPO}.git"
+          git config --global user.name "Mobile Bar Truck publisher"
+          git config --global user.email "noreply@github.com"
+          for pair in ga:main uat:uat beta:beta; do
+            src=${pair%%:*}; br=${pair##*:}
+            if git ls-remote --exit-code --heads "$url" "$br" >/dev/null 2>&1; then
+              echo "Private project already has '$br'; leaving it alone."; continue
+            fi
+            rm -rf out && mkdir out
+            for d in investors-541 investors-15349ddb; do
+              if [ -d "$src/$d" ]; then cp -a "$src/$d" out/; fi
+            done
+            printf '# Mobile Bar Truck investor room (private)\n\nThe investor room pages. Published to edsonbartruck.com by the\nchuckedson541.github.io workflows, behind the Cloudflare sign-in.\nBranches match the website: beta, uat, main (GA).\n' > out/README.md
+            ( cd out && git init -q -b "$br" && git add -A && git commit -qm "Investor room copied from the website's $br branch" && git push -q "$url" "HEAD:refs/heads/$br" )
+            echo "Copied the investor room into the private project's '$br' branch ($(find out -type f | wc -l) files)."
+          done
+  preview:
+    name: Build and publish the Cloudflare preview
+    needs: seed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: ga }
+      - uses: actions/checkout@v4
+        with: { ref: uat, path: uat }
+      - uses: actions/checkout@v4
+        with: { ref: beta, path: beta }
+      - name: Pull the investor room from the private project
+        env:
+          TOKEN: ${{ secrets.INVESTORS_REPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          for br in main uat beta; do
+            git clone -q --depth 1 -b "$br" "https://x-access-token:${TOKEN}@github.com/${INV_REPO}.git" "inv-$br"
+            echo "Private investor room '$br': $(find "inv-$br" -path '*/.git' -prune -o -type f -print | wc -l) files"
+          done
+      - name: Put the site together (same as the GitHub Pages build)
+        run: bash ga/.github/scripts/assemble.sh
+      - name: Leave the investor room out of the preview
+        run: |
+          find _site -maxdepth 2 -type d \( -name 'investors-541' -o -name 'investors-15349ddb' \) -prune -exec rm -rf {} +
+          rm -f _site/CNAME _site/uat/CNAME _site/beta/CNAME
+          echo "Preview has $(find _site -type f | wc -l) files and no investor room."
+      - name: Publish to Cloudflare (preview address)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --name edsonbartruck-preview --assets _site --compatibility-date 2026-12-01

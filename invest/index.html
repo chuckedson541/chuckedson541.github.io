@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mobile Bar Truck: Investor Invite</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Interested in the Mobile Bar Truck? Leave your contact details and Max will reach out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700;62..125,800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Dec 29: the page behind the INVEST WITH US QR tag (edsonbartruck.com/IV). Contact details only:
+   no terms, amounts or returns here. A founder approves each person before they see the investor room. */
+:root{color-scheme:light;
+  --bg:#EEF1EC; --panel:#FFFFFF; --ink:#17201C; --muted:#4D5A53; --line:#C7D0C8;
+  --forest:#2E5A47; --cedar:#B4632A; --cedar-ink:#8E4A1C; --onaccent:#FFFFFF; --bad:#9B2C1F;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --bad:#F08A7A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121815; --panel:#1B2420; --ink:#E6ECE7; --muted:#A3B0A8; --line:#2E3A34;
+  --forest:#7FB89D; --cedar:#E0894C; --cedar-ink:#F0A472; --onaccent:#121815; --bad:#F08A7A; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;max-width:100%}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin:22px 0 0}
+h1{font-family:var(--display);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(38px,9vw,58px);line-height:1;margin:6px 0 0;text-wrap:balance}
+.lede{color:var(--muted);margin:14px 0 0;font-size:18px}
+form{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--muted)}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--cedar);outline-offset:1px;border-color:var(--cedar)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:999px;padding:14px 26px;background:var(--cedar);color:var(--onaccent);cursor:pointer;justify-self:start}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.msg{margin:0;font-size:15px}
+.msg.bad{color:var(--bad);font-weight:600}
+.done{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.done h2{font-family:var(--display);font-stretch:80%;font-weight:800;text-transform:uppercase;font-size:30px;margin:0}
+.fine{color:var(--muted);font-size:13.5px;margin:22px 0 0}
+a{color:var(--cedar-ink)}
+</style></head><body>
+<main class="wrap">
+  <img class="hero" src="../img/hero-open.jpg" alt="The bar truck opened up: a 26 ft box truck with its side deck folded down, railings up and the bar inside" width="1280" height="720">
+  <p class="eyebrow">Mobile Bar Truck · Eugene, Oregon</p>
+  <h1>Invest with us</h1>
+  <p class="lede">Max Edson is building a used 26&nbsp;ft box truck into a mobile bar and catering stage. If you'd like to hear more about the business and how to get involved, leave your details and Max will reach out.</p>
+
+  <form id="f" novalidate>
+    <div class="row">
+      <label>Your name <input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    </div>
+    <div class="row">
+      <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <label><span>City <small>(optional)</small></span><input name="city" autocomplete="address-level2" maxlength="60"></label>
+    </div>
+    <label><span>How do you know Max, or where did you hear about the truck? <small>(optional)</small></span>
+      <input name="how" maxlength="160"></label>
+    <label><span>Are you an accredited investor? <small>(optional)</small></span>
+      <select name="accredited"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+    <label><span>Anything you'd like us to know <small>(optional)</small></span>
+      <textarea name="note" maxlength="800"></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    <button type="submit" id="go">Send my details</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <h2>Thanks, <span id="who">we got it</span></h2>
+    <p>Max has your details and will be in touch soon. If you'd rather reach him now, text <b>541-852-6904</b>.</p>
+  </div>
+
+  <p class="fine">We only use your details to contact you about the Mobile Bar Truck. This page is not an offer to sell anything; any investment is discussed directly with Max.</p>
+</main>
+<script>
+/* Sends to the founders' Google Apps Script (Chuck's Google account). It saves the request, and the
+   Founders board shows it with an Approve button within the hour. */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxlL5jcaC3etNHnP38j2N9Iansk9UT09oLecAXkbd_ZUYe5kn892M5dVw63GPndkv48Hw/exec';
+const f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
+const fail=t=>{msg.className='msg bad';msg.textContent=t;go.disabled=false;go.textContent='Send my details';};
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const d=Object.fromEntries(new FormData(f).entries());for(const k in d)d[k]=String(d[k]).trim();
+  if(!d.name){fail('Please enter your name.');f.name.focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){fail('Please enter a valid email address.');f.email.focus();return;}
+  go.disabled=true;go.textContent='Sending…';msg.className='msg';msg.textContent='';
+  try{
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({type:'invite',page:location.pathname},d)),signal:ctl.signal});
+    clearTimeout(tm);
+    const j=await r.json().catch(()=>null);
+    if(!j||!j.ok)throw new Error((j&&j.error)||'not saved');
+    document.getElementById('who').textContent=d.name.split(/\s+/)[0];
+    f.hidden=true;document.getElementById('done').hidden=false;
+  }catch(e){fail("That didn't send. Please try again in a minute, or text Max at 541-852-6904.");}
+});
+</script>
+</body></html>

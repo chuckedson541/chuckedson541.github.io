@@ -69,7 +69,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
   :root{--ink:#000;--muted:#333;--line:#bbb;--panel:#f3f3f3;--forest:#2E5A47;--cedar:#B4632A}
   body{font-size:11pt;line-height:1.5;background:#fff;color:#000}
   .wrap{max-width:none;padding:0}
-  .actions,.toc{display:none}
+  .actions,.toc,.vidfig{display:none}
   header{padding-block:0 4px}
   h1{font-size:30pt}
   .lede{font-size:12pt}
@@ -79,6 +79,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
   li{margin-top:3pt}
   .sec{break-inside:avoid;page-break-inside:avoid;margin-top:22pt}
   .sec.newpage{break-before:page;margin-top:0}
+  .sec.long{break-inside:auto;page-break-inside:auto}
   .phase{margin-top:10pt;break-inside:avoid}
   .phase b.n{width:30px;height:30px;font-size:15pt}
   table{font-size:10pt}
@@ -97,7 +98,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </style></head><body>
 <div class="wrap">
 <header>
-  <p class="eyebrow">Request for engineering quote · Rev C · December 28, 2026</p>
+  <p class="eyebrow">Request for engineering quote · Rev D · December 31, 2026</p>
   <h1>Mobile bar truck</h1>
   <p class="lede">A used 26 ft box truck converted into a mobile bar, with a 20 × 15 ft fold-down side deck, a wraparound rear deck on removable platforms, cable railings, two stairs, a sliding solar roof and shade sails. We are looking for an Oregon-registered professional engineer to review it, stamp the design, and witness a load test.</p>
   <div class="meta"><span>Owner: Max Edson</span><span>Base: Eugene, Oregon</span><span>Status: concept design, truck not yet bought</span></div>
@@ -108,6 +109,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
     <li><a href="#basis">Design basis</a></li>
     <li><a href="#truck">Truck and body changes</a></li>
     <li><a href="#side">Side deck</a></li>
+    <li><a href="#lift">Side deck lift and travel locks</a></li>
     <li><a href="#rear">Rear door and rear deck</a></li>
     <li><a href="#rails">Railings</a></li>
     <li><a href="#stairs">Stairs</a></li>
@@ -210,12 +212,40 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 <li>Edge rails 2 × 4 × 1/4 in; joists 2 × 4 × 1/8 in at 12 in on center, about 7 ft 4 in span.</li>
 <li>Middle hinge: the pin sits 1-1/4 in below the leaf undersides on 2 in knuckles so the leaves fold flat. Legs carry the crowd load, not the hinge pins.</li>
 <li>Legs: along the middle hinge line every 5 ft (steel screw jack and 2 × 2 × 1/4 in column, about 4,500 lb each at 100 psf), and along the outer edge every 5 ft (5,000 lb rated swivel jacks, about 2,260 lb each). Ground pads under every leg.</li>
-<li>Raised and lowered by an electric winch with removable cables attached at the middle hinge, so the deck folds as it lifts. Closed, the folded deck sits in a 10 in pocket flush with the box side and is held by locking pins reached only from inside.</li>
+<li>Raised and lowered by one gearmotor and two cables hooked onto the middle hinge pin, so the deck folds as it lifts. Closed, the folded deck sits in a 10 in pocket flush with the box side and is held by latches worked from outside the truck. Details in <a href="#lift">section 6</a>.</li>
 </ul>
 </section>
 
+<section class="sec long">
+<h2 id="lift">6. Side deck lift and travel locks</h2>
+<p>Concept only, from our 3D model. We need you to design and size all of it. The video shows the full setup and pack-up.</p>
+<figure class="vidfig" style="margin-top:18px;max-width:900px"><video controls playsinline preload="none" poster="../img/lift-locks-poster.jpg" style="display:block;width:100%;height:auto" aria-label="Walkthrough video of the side deck lift and the travel locks"><source src="../media/lift-locks-walkthrough.mp4" type="video/mp4"></video><figcaption>66-second walkthrough: unlock, lower the deck on its cables, set up, then pack up and lock</figcaption></figure>
+<div class="figs">
+  <figure><a href="../img/lift-concept.jpg"><img src="../img/lift-concept.jpg" alt="Labeled renders of the lift: one motor, a line shaft with two drums, and hooks on the middle hinge pin in flush covered pockets" loading="lazy"></a><figcaption>Lift: motor, drums, hooks and flush pockets</figcaption></figure>
+  <figure><a href="../img/locks-concept.jpg"><img src="../img/locks-concept.jpg" alt="Labeled renders of the exterior draw latches and lock boxes on the side deck and rear door" loading="lazy"></a><figcaption>Travel latches, lock boxes and alarm trackers</figcaption></figure>
+</div>
+<div class="actions"><a class="btn" href="Side-Deck-Lift-and-Locks-Drawings.pdf">Concept drawings (PDF, 5 sheets)</a></div>
+<h3>Lift</h3>
+<ul>
+<li>One gearmotor with a spring-set brake, inside the box past the front end of the opening, drives a line shaft along the top of the opening through a right-angle drive. The shaft runs on 6 bearings hung from the roof framing, about 11 ft 11 in above the ground and 5 in in from the box side.</li>
+<li>A cable drum sits right above each lift point, so both cables always move together. The lift points are about 1 ft 11 in in from each end of the opening (drum centers about 16 ft 1 in apart).</li>
+<li>Each cable ends in a forged eye hook with a safety latch that hooks onto the bare middle hinge pin, in a pocket about 6 × 4 in cut into the deck between two hinge knuckles. The pin is about 6 in below the deck top, so the top joint opens in a V as the deck folds and the cable runs free.</li>
+<li>With the deck down, the cables are unhooked and a flush 1/4 in tread-plate cover with a lie-flat ring pull drops into each pocket: nothing to trip on and no gap for a heel.</li>
+<li>Controls (concept): hold-to-run up and down buttons, upper and lower limit switches, a slack-cable switch at each drum, and a brake that sets whenever the motor stops or power is lost. Our model assumes about 800 lb per leaf.</li>
+</ul>
+<h3>Travel latches and theft locks</h3>
+<ul>
+<li>Everything is worked from outside the truck. Once the deck parts, legs and railings are loaded, nothing inside can be reached.</li>
+<li>Side deck: 6 heavy-duty stainless draw latches, 4 at the deck corners on the body beside each end and 2 along the bottom on a lower body side rail. A magnet switch at each one keeps the deck motor off until all 6 are open.</li>
+<li>Rear drop-down door: 4 draw latches on the door skin, catching keepers on steel brackets on the rear corner posts.</li>
+<li>Theft: 3 steel lock boxes with hidden-shackle hockey-puck padlocks, keyed alike (2 along the bottom of the side deck, 1 at the top center of the rear door). The key goes in from underneath, so there is nothing for bolt cutters to grab. Each latch handle also has a padlock eye.</li>
+<li>Alarm, no wiring: battery Invoxia cellular GPS trackers with motion, vibration and tilt alerts, one hidden in the box, one in the side deck frame and one in the rear door frame (a tilt alert when either opens). Interior motion sensors may be added if the power budget allows.</li>
+</ul>
+<p class="note">For you: size the motor, brake, shaft, drums, cable and hooks; check the hinge pin and pocket edges for the hook load; pick the latch ratings and keeper fastening; and confirm the lower side rail and latch brackets can take the travel loads.</p>
+</section>
+
 <section class="sec">
-<h2 id="rear">6. Rear door and rear deck</h2>
+<h2 id="rear">7. Rear door and rear deck</h2>
 <figure style="margin-top:18px;max-width:760px"><img src="../img/platforms.jpg" alt="Rendering of the rear deck platforms on their legs, wrapping around the back corner"><figcaption>Rear deck platforms</figcaption></figure>
 <ul>
 <li>The drop-down rear door (joists 2 × 4 × 1/8 in at 12 in, with a middle leg under each side rail) plus 10 modular platforms make a wraparound L: about 15 × 21 ft 10 in behind the truck plus a 3 × 14 ft strip along the side.</li>
@@ -227,7 +257,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="rails">7. Railings</h2>
+<h2 id="rails">8. Railings</h2>
 <ul>
 <li>17 removable cable-rail panels around all open edges, 42 in high.</li>
 <li>Posts 2 × 2 × 1/8 in (aluminum, or carbon fiber with aluminum plugs), pinned into 2-1/2 × 2-1/2 × 3/16 in sleeves welded to the deck edge rails.</li>
@@ -236,7 +266,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="stairs">8. Stairs</h2>
+<h2 id="stairs">9. Stairs</h2>
 <ul>
 <li>Two fixed stairs (nothing folds), 44 in clear width, 7 risers of 6-7/8 in, 11 in treads.</li>
 <li>1/4 in aluminum plate stringers, aluminum honeycomb treads with a grit top, removable side guard and handrail panels with cedar handrails.</li>
@@ -245,7 +275,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="roof">9. Sliding solar roof</h2>
+<h2 id="roof">10. Sliding solar roof</h2>
 <ul>
 <li>Three telescoping tiers over the side deck, about 19 ft wide × 6 ft 4 in deep each, stowed under the box ceiling and slid out under the header beam.</li>
 <li>Carbon fiber 2 × 4 in beams with bonded aluminum ends, carbon rafters and purlins, an aluminum skin, and 42 flexible solar panels bonded on top.</li>
@@ -255,7 +285,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="sails">10. Shade sails</h2>
+<h2 id="sails">11. Shade sails</h2>
 <figure style="margin-top:18px;max-width:760px"><img src="../img/shade.jpg" alt="Rendering of two shade sails over the rear deck on four posts"><figcaption>Shade sails over the rear deck</figcaption></figure>
 <ul>
 <li>Two shade sails over the rear deck on 4 carbon fiber posts, 4 in diameter, with aluminum base plugs that seat in sockets, and guy lines to the ground.</li>
@@ -264,7 +294,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="weight">11. Weight and equipment</h2>
+<h2 id="weight">12. Weight and equipment</h2>
 <ul>
 <li>Loaded weight on the truck: about 9,500 lb (our weight budget is about 470 lb under a 10,000 lb payload). Event gear such as chairs, tables, ice and drinks rides in a separate support vehicle.</li>
 <li>The deck, rear deck, platforms and legs, railings, roof, sails and stairs make up most of it, roughly 7,000 lb.</li>
@@ -276,7 +306,7 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="checks">12. Our preliminary checks</h2>
+<h2 id="checks">13. Our preliminary checks</h2>
 <p>These are our own hand checks for planning. They are not engineering and haven't been reviewed. Aluminum allowables assume 6061-T6.</p>
 <div class="tw"><table>
 <thead><tr><th>Member</th><th>Load</th><th>Result</th></tr></thead>
@@ -297,18 +327,19 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 <section class="sec">
-<h2 id="files">13. Files we can send</h2>
+<h2 id="files">14. Files we can send</h2>
 <ul>
 <li>Real-size CAD of the hinge and stair: FreeCAD (STEP export) and OpenSCAD (flat DXF).</li>
 <li>Materials list with the weight budget, weight check, deck load check and people capacity (Excel).</li>
 <li><a href="../sims/wraparound.html">Interactive 3D model</a> of the truck and deck, with the setup sequence.</li>
 <li><a href="../deck-map/">Deck map</a>: where each platform, leg and railing goes during setup. <a href="../pack-up/">Pack-up map</a>: where everything rides for travel.</li>
+<li><a href="Side-Deck-Lift-and-Locks-Drawings.pdf">Concept drawings</a> of the side deck lift and travel locks (5 sheets) and a <a href="../media/lift-locks-walkthrough.mp4">walkthrough video</a>.</li>
 <li>A 1:25 scale 3D-printed model of the whole truck, deck and bar.</li>
 </ul>
 </section>
 
 <section class="sec">
-<h2 id="contact">14. Contact</h2>
+<h2 id="contact">15. Contact</h2>
 <div class="contact">
   <p style="margin:0"><b>Max Edson</b>, owner</p>
   <p style="margin:6px 0 0">Email: <span class="v">maxedson123@gmail.com</span></p>
@@ -317,5 +348,5 @@ footer{padding-block:40px 48px;font-size:14px;color:var(--muted)}
 </section>
 
 </div>
-<footer><div class="wrap">Mobile Bar Truck · engineering brief, Rev C, December 28, 2026. Concept renderings, not shop drawings.</div></footer>
+<footer><div class="wrap">Mobile Bar Truck · engineering brief, Rev D, December 31, 2026. Concept renderings, not shop drawings.</div></footer>
 </body></html>
